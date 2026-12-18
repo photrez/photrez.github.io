@@ -7,6 +7,8 @@
   --bg-canvas: #FFFFFF;
   --bg-surface: #F7F7F8;
   --bg-recessed: #F1F1F3;
+  --header-bg: rgba(255, 255, 255, 0.96);
+  --header-shadow: 0 4px 20px -12px rgba(17, 17, 18, 0.12);
   --ink-primary: #111112;
   --ink-secondary: #52525B;
   --ink-muted: #63636B;
@@ -24,6 +26,8 @@
   --bg-canvas: #0E0E10;
   --bg-surface: #161618;
   --bg-recessed: #1D1D20;
+  --header-bg: rgba(14, 14, 16, 0.94);
+  --header-shadow: 0 6px 24px -12px rgba(0, 0, 0, 0.65);
   --ink-primary: #F4F4F5;
   --ink-secondary: #A8A8B0;
   --ink-muted: #94949D;
@@ -66,6 +70,21 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Sticky header: seamless at top, crisp opaque-frosted glass when scrolled */
+.site-header {
+  background-color: var(--bg-canvas);
+  border-bottom: 1px solid transparent;
+  transition: background-color 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.site-header.is-scrolled {
+  background-color: var(--header-bg);
+  border-bottom-color: var(--border-hairline);
+  box-shadow: var(--header-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+}
+
 /* Signature domain motif: Photrez layer transform selection box with 4 corner handles */
 .transform-motif {
   position: relative;
@@ -82,6 +101,7 @@
   height: 7px;
   background-color: var(--bg-canvas);
   border: 1.5px solid var(--accent-motif);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .transform-motif .handle-tl { top: -4.5px; left: -4.5px; }
@@ -89,9 +109,65 @@
 .transform-motif .handle-bl { bottom: -4.5px; left: -4.5px; }
 .transform-motif .handle-br { bottom: -4.5px; right: -4.5px; }
 
+/* Snappy, non-sluggish MOTION 2 animations (180ms-280ms) */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tabSwap {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-enter {
+  animation: heroEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-delay {
+  animation: heroEnter 300ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+
+.view-panel-active {
+  animation: tabSwap 180ms ease-out both;
+}
+
+[data-reveal] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .hero-enter,
+  .hero-enter-delay,
+  .view-panel-active {
+    animation: none !important;
+  }
+  .js-ready [data-reveal]:not(.is-visible) {
+    opacity: 1;
+    transform: none;
   }
   *,
   *::before,

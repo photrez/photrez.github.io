@@ -4,7 +4,7 @@ import { CURRENT_RELEASE, SITE_META, type DownloadArtifact } from '../data/relea
 
 <section id="download" class="py-16 sm:py-24 border-t border-line-hairline scroll-mt-16">
   <div class="max-w-[780px] mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center">
+    <div class="text-center" data-reveal>
       <h2 class="font-bold tracking-[-0.03em] text-ink-primary text-[clamp(1.85rem,3.4vw,2.65rem)] leading-[1.1]">
         Download Photrez {CURRENT_RELEASE.tag}
       </h2>
@@ -13,7 +13,7 @@ import { CURRENT_RELEASE, SITE_META, type DownloadArtifact } from '../data/relea
       </p>
     </div>
 
-    <div class="mt-8 sm:mt-10 bg-canvas border border-line-hairline rounded-panel overflow-hidden">
+    <div class="mt-8 sm:mt-10 bg-canvas border border-line-hairline rounded-panel overflow-hidden" data-reveal style="--reveal-delay: 50ms">
       <div role="tablist" aria-label="Operating system" class="grid grid-cols-3 border-b border-line-hairline bg-surface">
         {CURRENT_RELEASE.platforms.map((platform, idx) => (
           <button

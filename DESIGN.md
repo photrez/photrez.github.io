@@ -2,7 +2,7 @@
 
 ## 1. Identity and Design Read
 
-**Reading this as:** desktop creative-tool landing page for photographers, indie designers, and developers, in a crisp monochrome-studio utility language, dial **ENERGY 2 / RHYTHM 2 / MOTION 1**.
+**Reading this as:** desktop creative-tool landing page for photographers, indie designers, and developers, in a crisp monochrome-studio utility language, dial **ENERGY 2 / RHYTHM 2 / MOTION 2**.
 
 **Brand Soul ("Quiet Studio Utility"):**
 A great photo editor website gets out of the way so the actual application and real photography carry the page. Following the restraint of respected desktop utility sites (clean pure-white light ground, monochrome typography, zero decorative chrome above screenshots, one unmistakable domain motif), Photrez presents itself with calm confidence.
@@ -17,7 +17,7 @@ Light Mode is the default (`#FFFFFF`), letting Photrez's dark native desktop win
 | :--- | :---: | :--- |
 | **ENERGY** | **2 (Balanced)** | Confident centered hero with a single photo-editor transform-frame motif on the headline and a full-bleed floating native desktop window, without loud banners or gimmicks. |
 | **RHYTHM** | **2 (Consistent with purposeful breaks)** | Centered hero stage -> quiet hairline 3x2 capability matrix -> compact formats & shortcuts reference -> asymmetric v0.2.0 native preview -> focused OS download picker -> clean FAQ + single-row footer. |
-| **MOTION** | **1 (Calm)** | Crisp hover, focus, and view-switch transitions (`120ms-160ms` ease-out matching Photrez's desktop UI). Zero scroll-jank gymnastics, zero floating loops, zero bouncing widgets. |
+| **MOTION** | **2 (Balanced)** | Snappy entrance (`280ms`), early scroll-reveal (`240ms`, `35ms` stagger), `180ms` view-tab swap, and frosted header scroll state honoring `prefers-reduced-motion`. Zero sluggish delays or endless loops. |
 
 ---
 

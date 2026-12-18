@@ -1,17 +1,23 @@
 ---
-import { SITE_META } from '../data/release';
+import { CURRENT_RELEASE, SITE_META } from '../data/release';
 
 const navLinks = [
-  { href: '#features', label: 'Features' },
-  { href: '#v02-native', label: 'v0.2.0' },
-  { href: '#download', label: 'Download' },
+  { href: '#features', id: 'features', label: 'Features' },
+  { href: '#v02-native', id: 'v02-native', label: 'v0.2.0' },
+  { href: '#download', id: 'download', label: 'Download' },
 ];
 ---
 
-<header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-sm border-b border-line-hairline">
+<header id="site-header" class="site-header sticky top-0 z-40">
   <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-    <a href="#top" class="inline-flex items-center gap-2.5 min-h-[44px] pr-2">
-      <img src="/logo.svg" alt="" width="28" height="28" class="w-7 h-7 rounded-[7px] shrink-0" />
+    <a href="#top" class="inline-flex items-center gap-2.5 min-h-[44px] pr-2 group">
+      <img
+        src="/logo.svg"
+        alt=""
+        width="28"
+        height="28"
+        class="w-7 h-7 rounded-[7px] shrink-0 transition-transform duration-150 group-hover:-rotate-3"
+      />
       <span class="font-bold text-[17px] tracking-[-0.02em] text-ink-primary">Photrez</span>
     </a>
 
@@ -20,7 +26,8 @@ const navLinks = [
         {navLinks.map((item) => (
           <a
             href={item.href}
-            class="inline-flex items-center whitespace-nowrap min-h-[44px] px-3 text-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors duration-150"
+            data-nav-link={item.id}
+            class="inline-flex items-center whitespace-nowrap min-h-[44px] px-3 text-sm font-medium text-ink-secondary hover:text-ink-primary rounded-control hover:bg-surface transition-colors duration-150"
           >
             {item.label}
           </a>
@@ -30,7 +37,7 @@ const navLinks = [
           href={SITE_META.repoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center whitespace-nowrap min-h-[44px] px-3 text-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors duration-150"
+          class="inline-flex items-center whitespace-nowrap min-h-[44px] px-3 text-sm font-medium text-ink-secondary hover:text-ink-primary rounded-control hover:bg-surface transition-colors duration-150"
         >
           GitHub
         </a>
@@ -51,6 +58,13 @@ const navLinks = [
           <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" stroke-linecap="round" />
         </svg>
       </button>
+
+      <a
+        href="#download"
+        class="hidden sm:inline-flex items-center justify-center whitespace-nowrap min-h-[44px] px-4 text-xs sm:text-sm font-semibold text-btn-primary-text bg-btn-primary hover:bg-btn-primary-hover rounded-control transition-all duration-150 active:translate-y-[0.5px]"
+      >
+        Get {CURRENT_RELEASE.tag}
+      </a>
 
       <button
         id="mobile-menu-toggle"
@@ -93,6 +107,42 @@ const navLinks = [
 </header>
 
 <script>
+  const header = document.getElementById('site-header');
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+  const observedSections = navLinks
+    .map((link) => {
+      const id = link.dataset.navLink;
+      return id ? document.getElementById(id) : null;
+    })
+    .filter((el): el is HTMLElement => Boolean(el));
+
+  function updateHeaderScroll() {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
+  }
+
+  updateHeaderScroll();
+  window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+
+  if ('IntersectionObserver' in window && observedSections.length > 0) {
+    const activeIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const activeId = entry.target.id;
+            navLinks.forEach((link) => {
+              const isMatch = link.dataset.navLink === activeId;
+              link.classList.toggle('text-ink-primary', isMatch);
+              link.classList.toggle('text-ink-secondary', !isMatch);
+            });
+          }
+        });
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+    );
+    observedSections.forEach((sec) => activeIo.observe(sec));
+  }
+
   const themeBtn = document.getElementById('theme-toggle');
 
   function syncThemeButton() {

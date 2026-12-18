@@ -6,7 +6,7 @@ import { SITE_META, UPCOMING_RELEASE } from '../data/release';
   <section id="v02-native" class="py-16 sm:py-24 bg-surface border-t border-line-hairline scroll-mt-16">
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <div class="lg:col-span-6">
+        <div class="lg:col-span-6" data-reveal>
           <p class="font-mono text-xs font-medium text-accent-ink">
             In Development · v{UPCOMING_RELEASE.version}
           </p>
@@ -46,7 +46,7 @@ import { SITE_META, UPCOMING_RELEASE } from '../data/release';
           </div>
         </div>
 
-        <div class="lg:col-span-6 space-y-4">
+        <div class="lg:col-span-6 space-y-4" data-reveal style="--reveal-delay: 60ms">
           <figure class="rounded-panel overflow-hidden border border-black/15 dark:border-white/15 bg-[#151516] shadow-[0_16px_44px_-20px_rgba(0,0,0,0.28)]">
             <img
               src="/screenshots/workspace-newdoc.png"

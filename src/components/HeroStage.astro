@@ -7,7 +7,7 @@ const initialView = WORKSPACE_VIEWS[0];
 <section id="top" class="pt-12 pb-16 sm:pt-20 sm:pb-24">
   <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
     <!-- Centered, balanced hero copy -->
-    <div class="max-w-[740px] mx-auto text-center">
+    <div class="max-w-[740px] mx-auto text-center hero-enter">
       <h1 class="font-extrabold tracking-[-0.035em] text-ink-primary leading-[1.09] text-[clamp(2.25rem,5.2vw,3.95rem)]">
         The offline image editor for{' '}
         <span class="transform-motif">
@@ -27,7 +27,7 @@ const initialView = WORKSPACE_VIEWS[0];
         <a
           id="hero-download-cta"
           href="#download"
-          class="inline-flex items-center justify-center min-h-[46px] px-6 text-sm sm:text-[15px] font-semibold text-btn-primary-text bg-btn-primary hover:bg-btn-primary-hover rounded-control transition-colors duration-150"
+          class="inline-flex items-center justify-center min-h-[46px] px-6 text-sm sm:text-[15px] font-semibold text-btn-primary-text bg-btn-primary hover:bg-btn-primary-hover rounded-control transition-all duration-150 active:translate-y-[0.5px]"
         >
           Download {CURRENT_RELEASE.tag}
         </a>
@@ -47,7 +47,7 @@ const initialView = WORKSPACE_VIEWS[0];
     </div>
 
     <!-- Unadorned floating real Photrez desktop window (zero fake browser chrome above it) -->
-    <div id="workspace" class="mt-10 sm:mt-14 scroll-mt-24">
+    <div id="workspace" class="mt-10 sm:mt-14 scroll-mt-24 hero-enter-delay">
       <div class="rounded-panel overflow-hidden border border-black/15 dark:border-white/15 bg-[#151516] shadow-[0_24px_64px_-24px_rgba(0,0,0,0.34)]">
         {WORKSPACE_VIEWS.map((view, idx) => (
           <div
@@ -159,7 +159,9 @@ const initialView = WORKSPACE_VIEWS[0];
       }
     });
     panels.forEach((panel) => {
-      panel.hidden = panel.dataset.viewPanel !== id;
+      const show = panel.dataset.viewPanel === id;
+      panel.hidden = !show;
+      panel.classList.toggle('view-panel-active', show);
     });
   }
 

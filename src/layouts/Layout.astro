@@ -82,7 +82,10 @@ const jsonLdSchema = JSON.stringify({
           if (localStorage.getItem('photrez-theme') === 'dark') {
             document.documentElement.classList.add('dark');
           }
-        } catch (e) {}
+          document.documentElement.classList.add('js-ready');
+        } catch (e) {
+          document.documentElement.classList.add('js-ready');
+        }
       })();
     </script>
   </head>
@@ -95,5 +98,27 @@ const jsonLdSchema = JSON.stringify({
     </a>
 
     <slot />
+
+    <script>
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        nodes.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -4% 0px', threshold: 0.04 }
+        );
+        nodes.forEach((el) => io.observe(el));
+      }
+    </script>
   </body>
 </html>

@@ -15,7 +15,7 @@ const projectLinks = [
   { label: 'Changelog', href: SITE_META.changelogUrl },
   { label: 'Architecture Docs', href: SITE_META.architectureUrl },
   { label: 'Security Policy', href: SITE_META.securityUrl },
-  { label: SITE_META.licenseName, href: SITE_META.licenseUrl },
+  { label: 'License (AGPL-3.0)', href: SITE_META.licenseUrl },
 ];
 ---
 
@@ -30,9 +30,6 @@ const projectLinks = [
         </a>
         <p class="mt-3 text-sm text-ink-secondary leading-relaxed">
           An offline desktop image editor for layered work. No account, no cloud uploads, no telemetry.
-        </p>
-        <p class="mt-4 font-mono text-xs text-ink-muted">
-          {CURRENT_RELEASE.tag} stable · v{UPCOMING_RELEASE.version} native Rust + GPUI in development
         </p>
       </div>
 
@@ -75,15 +72,7 @@ const projectLinks = [
     <!-- Grounded bottom meta row -->
     <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
       <p>
-        &copy; {new Date().getFullYear()} Photrez Project. Licensed under{' '}
-        <a
-          href={SITE_META.licenseUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-ink-secondary hover:text-ink-primary underline underline-offset-2"
-        >
-          {SITE_META.licenseName}
-        </a>.
+        &copy; {new Date().getFullYear()} Photrez. Free and open-source software.
       </p>
 
       <a

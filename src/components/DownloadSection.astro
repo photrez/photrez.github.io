@@ -1,0 +1,190 @@
+---
+import { CURRENT_RELEASE, SITE_META, type DownloadArtifact } from '../data/release';
+---
+
+<section id="download" class="py-16 sm:py-24 border-b border-line-hairline scroll-mt-20">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5" data-reveal>
+        <p class="font-mono text-xs font-medium text-accent-ink">
+          Latest Stable Release · {CURRENT_RELEASE.publishedDate}
+        </p>
+        <h2 class="mt-2 font-display font-bold tracking-[-0.025em] text-ink-primary text-[clamp(1.9rem,3.4vw,2.8rem)] leading-[1.08]">
+          Download Photrez {CURRENT_RELEASE.tag}.
+        </h2>
+        <p class="mt-3 text-base text-ink-secondary leading-relaxed">
+          Free and open source under {SITE_META.licenseName}. Pick your operating system to download the published {CURRENT_RELEASE.tag} build directly from GitHub Releases.
+        </p>
+
+        <div class="mt-6 p-4 bg-recessed border border-line-hairline rounded-panel text-xs sm:text-[13px] text-ink-secondary leading-relaxed">
+          <p class="font-semibold text-ink-primary">Verification and signing note</p>
+          <p class="mt-1">{CURRENT_RELEASE.signingNote}</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal>
+        <div class="bg-surface border border-line-hairline rounded-panel overflow-hidden">
+          <!-- OS Tabs -->
+          <div
+            role="tablist"
+            aria-label="Choose operating system"
+            class="grid grid-cols-3 border-b border-line-hairline bg-recessed"
+          >
+            {CURRENT_RELEASE.platforms.map((platform, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`os-tab-${platform.id}`}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-controls={`os-panel-${platform.id}`}
+                data-os-tab={platform.id}
+                class:list={[
+                  'min-h-[50px] px-3 text-sm font-semibold transition-colors duration-150 border-b-2',
+                  idx === 0
+                    ? 'bg-surface text-ink-primary border-accent-ink'
+                    : 'text-ink-secondary hover:text-ink-primary border-transparent',
+                ]}
+              >
+                {platform.name}
+              </button>
+            ))}
+          </div>
+
+          <!-- OS Panels -->
+          {CURRENT_RELEASE.platforms.map((platform, idx) => (
+            <div
+              id={`os-panel-${platform.id}`}
+              role="tabpanel"
+              aria-labelledby={`os-tab-${platform.id}`}
+              data-os-panel={platform.id}
+              hidden={idx !== 0}
+              class="p-5 sm:p-6"
+            >
+              <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-line-hairline">
+                <p class="text-sm font-semibold text-ink-primary">{platform.requirement}</p>
+                <p class="font-mono text-xs text-ink-muted">{CURRENT_RELEASE.tag}</p>
+              </div>
+
+              <p class="mt-3 text-sm text-ink-secondary leading-relaxed">
+                {platform.installNote}
+              </p>
+
+              <ul class="mt-5 space-y-3">
+                {platform.artifacts.map((artifact: DownloadArtifact) => (
+                  <li class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-control bg-canvas border border-line-hairline">
+                    <div class="min-w-0">
+                      <p class="font-mono text-xs sm:text-[13px] font-medium text-ink-primary break-all">
+                        {artifact.filename}
+                      </p>
+                      <p class="mt-1 text-xs text-ink-muted tabular-nums">
+                        {artifact.formatNote} · {artifact.size}
+                      </p>
+                    </div>
+
+                    <a
+                      href={artifact.url}
+                      class:list={[
+                        'inline-flex items-center justify-center min-h-[44px] px-4 text-sm font-semibold rounded-control whitespace-nowrap shrink-0 transition-colors duration-150',
+                        artifact.recommended
+                          ? 'text-accent-onfill bg-accent-fill hover:bg-accent-hover'
+                          : 'text-ink-primary bg-surface border border-line-control hover:bg-recessed',
+                      ]}
+                    >
+                      {artifact.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+
+          <!-- Checksum Verification Strip -->
+          <div class="px-5 sm:px-6 py-4 border-t border-line-hairline bg-recessed flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-ink-secondary">
+              <span>Verify download:</span>
+              <code id="checksum-cmd" class="font-mono text-ink-primary bg-surface border border-line-hairline px-2 py-1 rounded">
+                {CURRENT_RELEASE.checksumCommand}
+              </code>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                id="copy-checksum-btn"
+                type="button"
+                class="inline-flex items-center justify-center min-h-[44px] px-3.5 text-xs font-semibold text-ink-primary bg-surface border border-line-control hover:bg-canvas rounded-control transition-colors duration-150"
+              >
+                Copy command
+              </button>
+              <a
+                href={CURRENT_RELEASE.checksumsUrl}
+                class="inline-flex items-center justify-center min-h-[44px] px-3 text-xs font-semibold text-accent-ink hover:underline"
+              >
+                SHA256SUMS
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const osTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-os-tab]'));
+  const osPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-os-panel]'));
+
+  function selectOs(id: string) {
+    osTabs.forEach((tab) => {
+      const selected = tab.dataset.osTab === id;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.classList.toggle('bg-surface', selected);
+      tab.classList.toggle('text-ink-primary', selected);
+      tab.classList.toggle('border-accent-ink', selected);
+      tab.classList.toggle('text-ink-secondary', !selected);
+      tab.classList.toggle('border-transparent', !selected);
+    });
+    osPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.osPanel !== id;
+    });
+  }
+
+  osTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      if (tab.dataset.osTab) selectOs(tab.dataset.osTab);
+    });
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const dir = e.key === 'ArrowRight' ? 1 : -1;
+        const next = osTabs[(index + dir + osTabs.length) % osTabs.length];
+        next.focus();
+        if (next.dataset.osTab) selectOs(next.dataset.osTab);
+      }
+    });
+  });
+
+  // Auto-select visitor OS cleanly
+  const ua = navigator.userAgent.toLowerCase();
+  if (ua.includes('mac os') || ua.includes('macintosh')) {
+    selectOs('macos');
+  } else if (ua.includes('linux') && !ua.includes('android')) {
+    selectOs('linux');
+  }
+
+  const copyChecksumBtn = document.getElementById('copy-checksum-btn');
+  const checksumCmd = document.getElementById('checksum-cmd');
+
+  copyChecksumBtn?.addEventListener('click', async () => {
+    const cmd = checksumCmd?.textContent?.trim();
+    if (!cmd) return;
+    try {
+      await navigator.clipboard.writeText(cmd);
+      copyChecksumBtn.textContent = 'Copied';
+      setTimeout(() => {
+        copyChecksumBtn.textContent = 'Copy command';
+      }, 2000);
+    } catch {
+      copyChecksumBtn.textContent = 'Copy failed';
+    }
+  });
+</script>

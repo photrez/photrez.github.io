@@ -1,0 +1,102 @@
+---
+import { CAPABILITY_PILLARS, CURRENT_RELEASE, KEYBOARD_SHORTCUTS, SUPPORTED_FORMATS } from '../data/release';
+---
+
+<section id="capabilities" class="py-16 sm:py-24 border-b border-line-hairline scroll-mt-20">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl" data-reveal>
+      <p class="font-mono text-xs font-medium text-accent-ink">
+        Available today in {CURRENT_RELEASE.tag}
+      </p>
+      <h2 class="mt-2 font-display font-bold tracking-[-0.025em] text-ink-primary text-[clamp(1.85rem,3.4vw,2.75rem)] leading-[1.1]">
+        Built for everyday image editing, without cloud friction.
+      </h2>
+      <p class="mt-3 text-base text-ink-secondary leading-relaxed">
+        Every capability below ships in the stable {CURRENT_RELEASE.tag} release you can install right now.
+      </p>
+    </div>
+
+    <!-- Numbered horizontal editorial ledger (breaks out of uniform card grids) -->
+    <div class="mt-10 sm:mt-14 divide-y divide-line-hairline border-t border-b border-line-hairline">
+      {CAPABILITY_PILLARS.map((pillar) => (
+        <article class="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start" data-reveal>
+          <div class="lg:col-span-1 flex items-center justify-between lg:block">
+            <span class="font-mono text-sm font-medium text-accent-ink tabular-nums">{pillar.index}</span>
+            <span class="lg:hidden font-mono text-xs text-ink-muted">{pillar.availability}</span>
+          </div>
+
+          <div class="lg:col-span-5">
+            <h3 class="font-display font-bold text-xl sm:text-2xl tracking-[-0.015em] text-ink-primary">
+              {pillar.title}
+            </h3>
+            <p class="mt-2.5 text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+              {pillar.summary}
+            </p>
+          </div>
+
+          <ul class="lg:col-span-6 space-y-2.5 text-sm text-ink-primary">
+            {pillar.details.map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent-ink shrink-0" aria-hidden="true" />
+                <span class="leading-relaxed">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <!-- Asymmetric Formats Table + Keyboard Shortcuts Strip -->
+    <div class="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start" data-reveal>
+      <div class="lg:col-span-7">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+          <h3 class="font-display font-bold text-xl text-ink-primary">Supported file formats</h3>
+          <p class="text-xs text-ink-muted">PSD import and export are not implemented.</p>
+        </div>
+
+        <div class="overflow-x-auto bg-surface border border-line-hairline rounded-panel">
+          <table class="w-full text-left border-collapse text-sm min-w-[500px]">
+            <thead>
+              <tr class="border-b border-line-hairline bg-recessed text-ink-muted text-xs">
+                <th class="py-3 px-4 font-semibold">Format</th>
+                <th class="py-3 px-4 font-semibold">Extension</th>
+                <th class="py-3 px-4 font-semibold">Import</th>
+                <th class="py-3 px-4 font-semibold">Export</th>
+                <th class="py-3 px-4 font-semibold">Notes</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line-hairline text-ink-secondary">
+              {SUPPORTED_FORMATS.map((row) => (
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-ink-primary whitespace-nowrap">{row.format}</td>
+                  <td class="py-3 px-4 font-mono text-xs text-accent-ink whitespace-nowrap">{row.extension}</td>
+                  <td class="py-3 px-4 text-ink-primary">{row.importSupport}</td>
+                  <td class="py-3 px-4 text-ink-primary">{row.exportSupport}</td>
+                  <td class="py-3 px-4 text-xs sm:text-[13px] leading-relaxed">{row.notes}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5 bg-recessed border border-line-hairline rounded-panel p-5 sm:p-6">
+        <h3 class="font-display font-bold text-xl text-ink-primary">Essential shortcuts</h3>
+        <p class="mt-1 text-xs sm:text-[13px] text-ink-secondary">
+          Standard desktop key bindings so your hands do not need to relearn basics.
+        </p>
+
+        <dl class="mt-5 divide-y divide-line-hairline text-sm">
+          {KEYBOARD_SHORTCUTS.map((sc) => (
+            <div class="py-2.5 flex items-center justify-between gap-4">
+              <dt class="text-ink-secondary">{sc.action}</dt>
+              <dd class="font-mono text-xs text-ink-primary bg-surface border border-line-hairline px-2 py-0.5 rounded whitespace-nowrap shrink-0">
+                {sc.keys}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>

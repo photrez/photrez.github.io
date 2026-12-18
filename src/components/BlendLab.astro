@@ -1,0 +1,501 @@
+---
+const blendModes = [
+  { value: 'source-over', label: 'Normal' },
+  { value: 'multiply', label: 'Multiply' },
+  { value: 'screen', label: 'Screen' },
+  { value: 'overlay', label: 'Overlay' },
+  { value: 'darken', label: 'Darken' },
+  { value: 'lighten', label: 'Lighten' },
+  { value: 'color-dodge', label: 'Color Dodge' },
+  { value: 'difference', label: 'Difference' },
+  { value: 'exclusion', label: 'Exclusion' },
+];
+---
+
+<section id="blend-lab" class="py-16 sm:py-24 border-b border-line-hairline scroll-mt-20">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10" data-reveal>
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs font-medium text-accent-ink">Interactive Canvas Proof</p>
+        <h2 class="mt-2 font-display font-bold tracking-[-0.025em] text-ink-primary text-[clamp(1.85rem,3.4vw,2.75rem)] leading-[1.1]">
+          Test the layer stack and blend math live.
+        </h2>
+        <p class="mt-3 text-base text-ink-secondary leading-relaxed">
+          Select a layer, switch blend modes, adjust opacity, or toggle visibility. This runs on a real HTML5 Canvas using the same golden-hour study shown in our desktop captures.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          data-lab-preset="golden"
+          class="min-h-[44px] px-3.5 text-xs sm:text-sm font-semibold text-ink-primary bg-surface border border-line-control hover:bg-recessed rounded-control transition-colors duration-150"
+        >
+          Golden Wash
+        </button>
+        <button
+          type="button"
+          data-lab-preset="dramatic"
+          class="min-h-[44px] px-3.5 text-xs sm:text-sm font-semibold text-ink-primary bg-surface border border-line-control hover:bg-recessed rounded-control transition-colors duration-150"
+        >
+          Deep Multiply
+        </button>
+        <button
+          type="button"
+          data-lab-preset="invert"
+          class="min-h-[44px] px-3.5 text-xs sm:text-sm font-semibold text-ink-primary bg-surface border border-line-control hover:bg-recessed rounded-control transition-colors duration-150"
+        >
+          Solar Difference
+        </button>
+      </div>
+    </div>
+
+    <!-- Darkroom Docked Workbench (mirrors Photrez zero-tint chrome) -->
+    <div class="crop-frame grid grid-cols-1 lg:grid-cols-12 bg-[#1A1A1A] text-[#EDEDED] border border-[#323232] rounded-panel overflow-hidden" data-reveal>
+      <!-- Left: Canvas Viewport -->
+      <div class="lg:col-span-8 bg-[#121212] flex flex-col">
+        <div class="px-4 py-2.5 border-b border-[#2B2B2B] bg-[#1A1A1A] flex items-center justify-between gap-3 text-xs text-[#A8A8A8]">
+          <span class="font-mono text-[#DCDCDC]">Golden_Hour_Lab.canvas</span>
+          <span id="lab-status-readout" class="font-mono tabular-nums">3/3 layers visible · 1080 x 608</span>
+        </div>
+
+        <div class="relative flex-1 min-h-[260px] sm:min-h-[380px] p-3 sm:p-5 flex items-center justify-center canvas-checker">
+          <canvas
+            id="blend-lab-canvas"
+            width="1080"
+            height="608"
+            class="w-full h-auto max-w-full rounded-[4px] border border-[#2F2F2F] shadow-[0_8px_36px_rgba(0,0,0,0.65)]"
+          >
+            Interactive layer blend preview requires HTML5 Canvas support.
+          </canvas>
+
+          <!-- Explicit Loading State (R-27) -->
+          <div
+            id="lab-loading-state"
+            role="status"
+            aria-live="polite"
+            class="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#141414]/92 text-center p-6"
+          >
+            <p class="text-sm font-semibold text-[#EDEDED]">Loading studio photo layer...</p>
+            <p class="text-xs text-[#A3A3A3]">Decoding base pixels for live compositing.</p>
+          </div>
+
+          <!-- Explicit Empty State when all layers are hidden (R-27) -->
+          <div
+            id="lab-empty-state"
+            hidden
+            class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#141414]/88 text-center p-6"
+          >
+            <p class="text-sm sm:text-base font-semibold text-[#EDEDED]">All layers are currently hidden.</p>
+            <p class="text-xs sm:text-sm text-[#B5B5B5] max-w-sm">
+              Nothing composites onto the canvas when every layer eye is off. Turn any layer back on or restore the default stack.
+            </p>
+            <button
+              id="lab-show-all-btn"
+              type="button"
+              class="min-h-[44px] px-4 text-sm font-semibold text-[#141414] bg-[#F4A536] hover:bg-[#FFB84D] rounded-control"
+            >
+              Show all layers
+            </button>
+          </div>
+
+          <!-- Explicit Error State (R-27) -->
+          <div
+            id="lab-error-state"
+            hidden
+            role="alert"
+            class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#141414]/95 text-center p-6"
+          >
+            <p class="text-sm sm:text-base font-semibold text-[#FCA5A5]">Could not load the sample photograph.</p>
+            <p class="text-xs sm:text-sm text-[#B5B5B5] max-w-sm">
+              Check your network connection and retry decoding the base layer.
+            </p>
+            <button
+              id="lab-retry-btn"
+              type="button"
+              class="min-h-[44px] px-4 text-sm font-semibold text-[#141414] bg-[#F4A536] hover:bg-[#FFB84D] rounded-control"
+            >
+              Retry canvas load
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Docked Inspector Panel -->
+      <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-[#2E2E2E] bg-[#1F1F1F] flex flex-col justify-between">
+        <div>
+          <!-- Active layer controls -->
+          <div class="p-4 sm:p-5 border-b border-[#2E2E2E]">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display font-semibold text-sm text-[#EDEDED]">Layer Properties</h3>
+              <span id="lab-selected-name" class="font-mono text-xs text-[#F4A536] truncate">Warm Sun Wash</span>
+            </div>
+
+            <div class="mt-4 space-y-4">
+              <div>
+                <label for="lab-blend-select" class="block text-xs font-medium text-[#B8B8B8] mb-1.5">
+                  Blend Mode
+                </label>
+                <select
+                  id="lab-blend-select"
+                  class="w-full min-h-[44px] px-3 text-sm text-[#EDEDED] bg-[#282828] border border-[#6E6E6E] rounded-control"
+                >
+                  {blendModes.map((mode) => (
+                    <option value={mode.value}>{mode.label}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <label for="lab-opacity-range" class="font-medium text-[#B8B8B8]">Opacity</label>
+                  <output id="lab-opacity-output" for="lab-opacity-range" class="font-mono text-[#EDEDED] tabular-nums">
+                    68%
+                  </output>
+                </div>
+                <input
+                  id="lab-opacity-range"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="68"
+                  class="w-full studio-range"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer stack list -->
+          <div class="p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-semibold text-sm text-[#EDEDED]">Layers</h3>
+              <button
+                id="lab-reset-btn"
+                type="button"
+                class="min-h-[44px] px-3 text-xs font-medium text-[#D4D4D4] hover:text-[#FFFFFF] bg-[#282828] border border-[#595959] rounded-control"
+              >
+                Reset stack
+              </button>
+            </div>
+
+            <ul id="lab-layer-list" class="space-y-2" aria-label="Interactive layer stack">
+              <li data-layer-row="frame" class="flex items-center gap-2 p-2 rounded-control bg-[#252525] border border-[#383838]">
+                <button
+                  type="button"
+                  data-toggle-vis="frame"
+                  aria-pressed="true"
+                  aria-label="Toggle visibility for Editorial Crop Frame"
+                  class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded bg-[#2E2E2E] text-[#EDEDED] border border-[#595959] hover:bg-[#3A3A3A]"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-select-layer="frame"
+                  class="flex-1 text-left min-h-[44px] px-2 rounded"
+                >
+                  <span class="block text-sm font-medium text-[#EDEDED]">Editorial Crop Frame</span>
+                  <span data-layer-meta="frame" class="block font-mono text-[11px] text-[#A3A3A3] tabular-nums">Normal · 85%</span>
+                </button>
+              </li>
+
+              <li data-layer-row="wash" class="flex items-center gap-2 p-2 rounded-control bg-[#2C2C2C] border border-[#F4A536]">
+                <button
+                  type="button"
+                  data-toggle-vis="wash"
+                  aria-pressed="true"
+                  aria-label="Toggle visibility for Warm Sun Wash"
+                  class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded bg-[#2E2E2E] text-[#EDEDED] border border-[#595959] hover:bg-[#3A3A3A]"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-select-layer="wash"
+                  class="flex-1 text-left min-h-[44px] px-2 rounded"
+                >
+                  <span class="block text-sm font-medium text-[#EDEDED]">Warm Sun Wash</span>
+                  <span data-layer-meta="wash" class="block font-mono text-[11px] text-[#F4A536] tabular-nums">Screen · 68%</span>
+                </button>
+              </li>
+
+              <li data-layer-row="photo" class="flex items-center gap-2 p-2 rounded-control bg-[#252525] border border-[#383838]">
+                <button
+                  type="button"
+                  data-toggle-vis="photo"
+                  aria-pressed="true"
+                  aria-label="Toggle visibility for Alpine Ridge Photo"
+                  class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded bg-[#2E2E2E] text-[#EDEDED] border border-[#595959] hover:bg-[#3A3A3A]"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  data-select-layer="photo"
+                  class="flex-1 text-left min-h-[44px] px-2 rounded"
+                >
+                  <span class="block text-sm font-medium text-[#EDEDED]">Alpine Ridge Photo</span>
+                  <span data-layer-meta="photo" class="block font-mono text-[11px] text-[#A3A3A3] tabular-nums">Normal · 100%</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="px-4 sm:px-5 py-3 border-t border-[#2E2E2E] bg-[#1A1A1A] text-xs text-[#A3A3A3]">
+          Photrez v0.2.0 ships all 12 blend modes with identical preview and export output.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  type LayerId = 'photo' | 'wash' | 'frame';
+
+  interface LabLayer {
+    id: LayerId;
+    name: string;
+    visible: boolean;
+    opacity: number;
+    blend: GlobalCompositeOperation;
+  }
+
+  const blendLabels: Record<string, string> = {
+    'source-over': 'Normal',
+    multiply: 'Multiply',
+    screen: 'Screen',
+    overlay: 'Overlay',
+    darken: 'Darken',
+    lighten: 'Lighten',
+    'color-dodge': 'Color Dodge',
+    difference: 'Difference',
+    exclusion: 'Exclusion',
+  };
+
+  function defaultLayers(): Record<LayerId, LabLayer> {
+    return {
+      photo: { id: 'photo', name: 'Alpine Ridge Photo', visible: true, opacity: 100, blend: 'source-over' },
+      wash: { id: 'wash', name: 'Warm Sun Wash', visible: true, opacity: 68, blend: 'screen' },
+      frame: { id: 'frame', name: 'Editorial Crop Frame', visible: true, opacity: 85, blend: 'source-over' },
+    };
+  }
+
+  let layers = defaultLayers();
+  let selectedId: LayerId = 'wash';
+  let baseImg: HTMLImageElement | null = null;
+  let imageReady = false;
+
+  const canvas = document.getElementById('blend-lab-canvas') as HTMLCanvasElement | null;
+  const ctx = canvas?.getContext('2d');
+  const loadingEl = document.getElementById('lab-loading-state');
+  const emptyEl = document.getElementById('lab-empty-state');
+  const errorEl = document.getElementById('lab-error-state');
+  const statusReadout = document.getElementById('lab-status-readout');
+  const selectedNameEl = document.getElementById('lab-selected-name');
+  const blendSelect = document.getElementById('lab-blend-select') as HTMLSelectElement | null;
+  const opacityRange = document.getElementById('lab-opacity-range') as HTMLInputElement | null;
+  const opacityOutput = document.getElementById('lab-opacity-output');
+  const resetBtn = document.getElementById('lab-reset-btn');
+  const showAllBtn = document.getElementById('lab-show-all-btn');
+  const retryBtn = document.getElementById('lab-retry-btn');
+
+  function renderCanvas() {
+    if (!canvas || !ctx || !imageReady) return;
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const visibleCount = Object.values(layers).filter((l) => l.visible).length;
+    if (emptyEl) emptyEl.hidden = visibleCount > 0;
+    if (statusReadout) {
+      statusReadout.textContent = `${visibleCount}/3 layers visible · ${w} x ${h}`;
+    }
+
+    if (visibleCount === 0) return;
+
+    // 1. Base photo layer
+    if (layers.photo.visible && baseImg) {
+      ctx.save();
+      ctx.globalCompositeOperation = layers.photo.blend;
+      ctx.globalAlpha = layers.photo.opacity / 100;
+      ctx.drawImage(baseImg, 0, 0, w, h);
+      ctx.restore();
+    }
+
+    // 2. Warm Sun Wash radial gradient layer
+    if (layers.wash.visible) {
+      ctx.save();
+      ctx.globalCompositeOperation = layers.wash.blend;
+      ctx.globalAlpha = layers.wash.opacity / 100;
+      const grad = ctx.createRadialGradient(w * 0.74, h * 0.24, 24, w * 0.72, h * 0.3, w * 0.56);
+      grad.addColorStop(0, '#FFB31A');
+      grad.addColorStop(0.45, '#E15A17');
+      grad.addColorStop(1, 'rgba(225, 90, 23, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    }
+
+    // 3. Editorial Crop Frame & graphic overlay
+    if (layers.frame.visible) {
+      ctx.save();
+      ctx.globalCompositeOperation = layers.frame.blend;
+      ctx.globalAlpha = layers.frame.opacity / 100;
+      const pad = 42;
+      ctx.strokeStyle = '#F7F6F2';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+
+      // Corner optical ticks
+      ctx.fillStyle = '#FFB31A';
+      ctx.fillRect(pad + 26, pad + 26, 78, 5);
+
+      ctx.fillStyle = '#F7F6F2';
+      ctx.font = '700 44px "Bricolage Grotesque", system-ui, sans-serif';
+      ctx.fillText('ALPINE LIGHT', pad + 26, pad + 88);
+
+      ctx.fillStyle = '#FFB31A';
+      ctx.font = '500 15px "IBM Plex Mono", monospace';
+      ctx.fillText('EDITION 04  ·  2840M  ·  COMPOSITE LIVE', pad + 28, pad + 116);
+      ctx.restore();
+    }
+  }
+
+  function syncInspector() {
+    const active = layers[selectedId];
+    if (selectedNameEl) selectedNameEl.textContent = active.name;
+    if (blendSelect) blendSelect.value = active.blend;
+    if (opacityRange) opacityRange.value = String(active.opacity);
+    if (opacityOutput) opacityOutput.textContent = `${active.opacity}%`;
+
+    (['frame', 'wash', 'photo'] as LayerId[]).forEach((id) => {
+      const layer = layers[id];
+      const row = document.querySelector<HTMLElement>(`[data-layer-row="${id}"]`);
+      const visBtn = document.querySelector<HTMLButtonElement>(`[data-toggle-vis="${id}"]`);
+      const meta = document.querySelector<HTMLElement>(`[data-layer-meta="${id}"]`);
+      const isSelected = id === selectedId;
+
+      if (row) {
+        row.classList.toggle('bg-[#2C2C2C]', isSelected);
+        row.classList.toggle('border-[#F4A536]', isSelected);
+        row.classList.toggle('bg-[#252525]', !isSelected);
+        row.classList.toggle('border-[#383838]', !isSelected);
+        row.classList.toggle('opacity-60', !layer.visible);
+      }
+
+      if (visBtn) {
+        visBtn.setAttribute('aria-pressed', String(layer.visible));
+        visBtn.classList.toggle('text-[#EDEDED]', layer.visible);
+        visBtn.classList.toggle('text-[#757575]', !layer.visible);
+      }
+
+      if (meta) {
+        const modeName = blendLabels[layer.blend] ?? layer.blend;
+        meta.textContent = `${modeName} · ${layer.opacity}%${layer.visible ? '' : ' · Hidden'}`;
+        meta.classList.toggle('text-[#F4A536]', isSelected);
+        meta.classList.toggle('text-[#A3A3A3]', !isSelected);
+      }
+    });
+
+    renderCanvas();
+  }
+
+  function loadBaseImage() {
+    if (loadingEl) loadingEl.hidden = false;
+    if (errorEl) errorEl.hidden = true;
+    const img = new Image();
+    img.onload = () => {
+      baseImg = img;
+      imageReady = true;
+      if (loadingEl) loadingEl.hidden = true;
+      syncInspector();
+    };
+    img.onerror = () => {
+      imageReady = false;
+      if (loadingEl) loadingEl.hidden = true;
+      if (errorEl) errorEl.hidden = false;
+    };
+    img.src = '/lab/alpine-base.jpg';
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-select-layer]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.selectLayer as LayerId | undefined;
+      if (id && layers[id]) {
+        selectedId = id;
+        syncInspector();
+      }
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-toggle-vis]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.toggleVis as LayerId | undefined;
+      if (id && layers[id]) {
+        layers[id].visible = !layers[id].visible;
+        syncInspector();
+      }
+    });
+  });
+
+  blendSelect?.addEventListener('change', () => {
+    layers[selectedId].blend = blendSelect.value as GlobalCompositeOperation;
+    syncInspector();
+  });
+
+  opacityRange?.addEventListener('input', () => {
+    layers[selectedId].opacity = Number(opacityRange.value);
+    syncInspector();
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    layers = defaultLayers();
+    selectedId = 'wash';
+    syncInspector();
+  });
+
+  showAllBtn?.addEventListener('click', () => {
+    Object.values(layers).forEach((l) => {
+      l.visible = true;
+    });
+    syncInspector();
+  });
+
+  retryBtn?.addEventListener('click', () => {
+    loadBaseImage();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-lab-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const preset = btn.dataset.labPreset;
+      layers = defaultLayers();
+      if (preset === 'dramatic') {
+        layers.wash.blend = 'multiply';
+        layers.wash.opacity = 80;
+        layers.frame.opacity = 95;
+        selectedId = 'wash';
+      } else if (preset === 'invert') {
+        layers.wash.blend = 'difference';
+        layers.wash.opacity = 72;
+        layers.frame.blend = 'exclusion';
+        layers.frame.opacity = 90;
+        selectedId = 'wash';
+      } else {
+        selectedId = 'wash';
+      }
+      syncInspector();
+    });
+  });
+
+  loadBaseImage();
+</script>

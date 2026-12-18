@@ -1,5 +1,6 @@
 ---
-import "../styles/global.css";
+import '../styles/global.css';
+import { CURRENT_RELEASE, SITE_META } from '../data/release';
 
 interface Props {
   title?: string;
@@ -9,114 +10,117 @@ interface Props {
 }
 
 const {
-  title = "Photrez — A Lean Desktop Image Editor for Windows",
-  description = "Photrez is a lean, offline-first desktop image editor for Windows. Layers, brush, crop, and export — no cloud uploads, no bloat.",
-  image = "https://photrez.github.io/screenshots/hero.png",
-  canonicalUrl = "https://photrez.github.io/"
+  title = `Photrez ${CURRENT_RELEASE.tag}: Native Image Editor for Layered Work`,
+  description = 'Photrez is a local-first desktop image editor for layered work. Raster layers, selections, brush, print, and PNG/JPEG/WebP export with no account and no telemetry.',
+  image = `${SITE_META.siteUrl}/screenshots/workspace-layers.png`,
+  canonicalUrl = `${SITE_META.siteUrl}/`,
 } = Astro.props;
 
 const jsonLdSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Photrez",
-  "operatingSystem": "Windows 10+, macOS, Linux",
-  "applicationCategory": "GraphicsApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: SITE_META.name,
+  applicationCategory: 'GraphicsApplication',
+  operatingSystem: 'Windows 10/11, macOS 12+ (Apple Silicon), Linux x86_64',
+  softwareVersion: CURRENT_RELEASE.version,
+  license: SITE_META.licenseUrl,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
   },
-  "description": description,
-  "downloadUrl": "https://github.com/photrez/photrez/releases/latest",
-  "softwareVersion": "0.1.0",
-  "operatingSystem": "Windows 10+, macOS (planned), Linux (planned)",
-  "featureList": [
-    "Hardware-accelerated canvas rendering (WebGL2)",
-    "Non-destructive layer stack with full blend mode support",
-    "100% offline and privacy-first — zero cloud uploads",
-    "Compact installer, low memory footprint, fast startup",
-    "PNG, JPEG, and WebP export"
-  ],
-  "author": {
-    "@type": "Organization",
-    "name": "Photrez Team",
-    "url": "https://github.com/photrez"
-  }
+  description,
+  downloadUrl: CURRENT_RELEASE.releaseUrl,
+  url: SITE_META.siteUrl,
+  author: {
+    '@type': 'Organization',
+    name: 'Photrez',
+    url: SITE_META.repoUrl,
+  },
 });
 ---
 
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-
-    <!-- Google Fonts: Space Grotesk & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
-
-    <!-- Canonical URL -->
     <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Primary Meta Tags -->
     <title>{title}</title>
-    <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta name="keywords" content="photrez, desktop image editor, windows photo editor, offline image editor, open source, lightweight, solidjs, tauri" />
-    <meta name="author" content="Photrez Team" />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#151516" />
+    <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)" />
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content="Photrez Image Studio" />
+    <meta property="og:site_name" content="Photrez" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalUrl} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
 
-    <!-- Schema.org JSON-LD for Google Rich Snippets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
     <script type="application/ld+json" set:html={jsonLdSchema} />
 
-    <!-- Google Fonts: Outfit -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Prevent theme flash: default Light Mode (Archival Studio), honor explicit saved Dark choice -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('photrez-theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+          document.documentElement.classList.add('js-ready');
+        } catch (e) {
+          document.documentElement.classList.add('js-ready');
+        }
+      })();
+    </script>
   </head>
-  <body class="bg-[#121214] text-[#E4E4E7] font-sans antialiased selection:bg-[#E15A17] selection:text-white min-h-screen flex flex-col">
+  <body class="min-h-screen flex flex-col antialiased selection:bg-accent-fill selection:text-accent-onfill">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-accent-fill focus:text-accent-onfill focus:px-4 focus:py-2.5 focus:rounded-control focus:text-sm focus:font-semibold"
+    >
+      Skip to main content
+    </a>
+
     <slot />
+
+    <script>
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        nodes.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+        );
+        nodes.forEach((el) => io.observe(el));
+      }
+    </script>
   </body>
 </html>
-
-<style is:global>
-  :root {
-    --brand-amber: #E15A17;
-    --brand-amber-light: #FFB31A;
-    --bg-dark: #121214;
-    --bg-panel: #18181B;
-    --border-subtle: #2C2C2E;
-  }
-
-  body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-
-  h1, h2, h3, .font-heading {
-    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
-  }
-
-  /* Neutral Elevation Shadow */
-  .shadow-elevation {
-    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.65);
-  }
-</style>

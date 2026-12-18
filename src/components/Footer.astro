@@ -1,0 +1,41 @@
+---
+import { CURRENT_RELEASE, SITE_META } from '../data/release';
+
+const footerLinks = [
+  { label: 'GitHub Repository', href: SITE_META.repoUrl },
+  { label: 'All Releases', href: SITE_META.releasesUrl },
+  { label: 'Changelog', href: SITE_META.changelogUrl },
+  { label: 'Architecture', href: SITE_META.architectureUrl },
+  { label: 'Security Policy', href: SITE_META.securityUrl },
+  { label: SITE_META.licenseName, href: SITE_META.licenseUrl },
+];
+---
+
+<footer class="border-t border-line-hairline bg-canvas mt-16">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+    <div class="flex items-start gap-3.5 max-w-md">
+      <img src="/logo.svg" alt="" width="28" height="28" class="w-7 h-7 rounded-control mt-0.5 shrink-0" />
+      <div>
+        <p class="font-display font-bold text-base text-ink-primary">
+          Photrez <span class="font-mono text-xs font-normal text-ink-muted ml-1.5">{CURRENT_RELEASE.tag}</span>
+        </p>
+        <p class="mt-1 text-sm text-ink-secondary leading-relaxed">
+          Local-first open-source image editor licensed under {SITE_META.licenseName}. Built without accounts or telemetry.
+        </p>
+      </div>
+    </div>
+
+    <nav aria-label="Footer links" class="flex flex-wrap items-center gap-x-6 gap-y-2">
+      {footerLinks.map((link) => (
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center min-h-[44px] text-sm font-medium text-ink-secondary hover:text-accent-ink transition-colors duration-150"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</footer>

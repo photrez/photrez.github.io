@@ -1,45 +1,30 @@
 ---
-import { PRODUCT_FAQS, SITE_META } from '../data/release';
+import { PRODUCT_FAQS } from '../data/release';
 ---
 
-<section id="faq" class="py-16 sm:py-24 scroll-mt-20">
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      <div class="lg:col-span-4 lg:sticky lg:top-24" data-reveal>
-        <h2 class="font-display font-bold tracking-[-0.025em] text-ink-primary text-[clamp(1.75rem,3vw,2.4rem)] leading-[1.12]">
-          Common questions before you install.
-        </h2>
-        <p class="mt-3 text-sm sm:text-base text-ink-secondary leading-relaxed">
-          Straight answers pulled directly from the project documentation. Have a bug report or feature question?
-        </p>
-        <a
-          href={`${SITE_META.repoUrl}/issues`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-4 inline-flex items-center min-h-[44px] text-sm font-semibold text-accent-ink hover:underline"
-        >
-          Open an issue on GitHub
-        </a>
-      </div>
+<section id="faq" class="py-16 sm:py-24 border-t border-line-hairline scroll-mt-16">
+  <div class="max-w-[780px] mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="font-bold tracking-[-0.03em] text-ink-primary text-[clamp(1.65rem,3vw,2.2rem)] leading-[1.15]">
+      Questions before you install
+    </h2>
 
-      <div class="lg:col-span-8 divide-y divide-line-hairline border-t border-b border-line-hairline" data-reveal>
-        {PRODUCT_FAQS.map((item, idx) => (
-          <details class="group py-1" open={idx === 0}>
-            <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none min-h-[48px] text-left font-display font-semibold text-base sm:text-lg text-ink-primary hover:text-accent-ink transition-colors duration-150">
-              <span>{item.question}</span>
-              <span
-                class="w-7 h-7 inline-flex items-center justify-center rounded border border-line-hairline bg-recessed text-ink-primary font-mono text-sm shrink-0 transition-transform duration-150 group-open:rotate-45"
-                aria-hidden="true"
-              >
-                +
-              </span>
-            </summary>
-            <p class="pb-5 pr-8 text-sm sm:text-[15px] text-ink-secondary leading-relaxed max-w-2xl">
-              {item.answer}
-            </p>
-          </details>
-        ))}
-      </div>
+    <div class="mt-6 divide-y divide-line-hairline border-t border-b border-line-hairline">
+      {PRODUCT_FAQS.map((item, idx) => (
+        <details class="group py-1" open={idx === 0}>
+          <summary class="flex items-center justify-between gap-4 py-4 min-h-[50px] cursor-pointer list-none text-left font-semibold text-[15px] sm:text-base text-ink-primary hover:text-accent-ink transition-colors duration-150">
+            <span>{item.question}</span>
+            <span
+              class="w-6 h-6 inline-flex items-center justify-center text-ink-muted font-mono text-base shrink-0 transition-transform duration-150 group-open:rotate-45"
+              aria-hidden="true"
+            >
+              +
+            </span>
+          </summary>
+          <p class="pb-5 pr-8 text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+            {item.answer}
+          </p>
+        </details>
+      ))}
     </div>
   </div>
 </section>

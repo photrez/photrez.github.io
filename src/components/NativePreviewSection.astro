@@ -3,88 +3,85 @@ import { SITE_META, UPCOMING_RELEASE } from '../data/release';
 ---
 
 {UPCOMING_RELEASE.visible && (
-  <section id="v02-native" class="py-16 sm:py-24 border-b border-line-hairline bg-recessed/65 scroll-mt-20">
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="v02-native" class="py-16 sm:py-24 bg-surface border-t border-line-hairline scroll-mt-16">
+    <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <!-- Left: Engineering evolution narrative -->
-        <div class="lg:col-span-7" data-reveal>
-          <div class="flex flex-wrap items-center gap-3">
-            <span class="font-mono text-xs font-medium text-accent-ink">
-              Next Release: v{UPCOMING_RELEASE.version}
-            </span>
-            <span class="font-mono text-xs text-ink-primary bg-surface border border-line-control px-2.5 py-0.5 rounded">
-              {UPCOMING_RELEASE.statusLabel}
-            </span>
-          </div>
-
-          <h2 class="mt-3 font-display font-bold tracking-[-0.025em] text-ink-primary text-[clamp(1.85rem,3.4vw,2.75rem)] leading-[1.1]">
-            {UPCOMING_RELEASE.codename}: one native Rust + GPUI process.
+        <div class="lg:col-span-6">
+          <p class="font-mono text-xs font-medium text-accent-ink">
+            In Development · v{UPCOMING_RELEASE.version}
+          </p>
+          <h2 class="mt-2 font-bold tracking-[-0.03em] text-ink-primary text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.12]">
+            {UPCOMING_RELEASE.codename}
           </h2>
-
-          <p class="mt-4 text-base text-ink-secondary leading-relaxed max-w-2xl">
+          <p class="mt-3 text-base text-ink-secondary leading-relaxed">
             {UPCOMING_RELEASE.summary}
           </p>
 
           <dl class="mt-8 divide-y divide-line-hairline border-t border-line-hairline">
             {UPCOMING_RELEASE.highlights.map((item) => (
-              <div class="py-5">
-                <dt class="font-display font-semibold text-base sm:text-lg text-ink-primary">
-                  {item.title}
-                </dt>
-                <dd class="mt-1.5 text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
-                  {item.detail}
-                </dd>
+              <div class="py-4">
+                <dt class="font-semibold text-[15px] text-ink-primary">{item.title}</dt>
+                <dd class="mt-1 text-sm text-ink-secondary leading-relaxed">{item.detail}</dd>
               </div>
             ))}
           </dl>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={SITE_META.changelogUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center min-h-[44px] px-4 text-sm font-semibold text-ink-primary bg-canvas border border-line-control hover:bg-recessed rounded-control transition-colors duration-150"
+            >
+              Read Changelog
+            </a>
+            <a
+              href={SITE_META.architectureUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center min-h-[44px] px-3 text-sm font-semibold text-accent-ink hover:underline"
+            >
+              Architecture Docs
+            </a>
+          </div>
         </div>
 
-        <!-- Right: photrez-agent CLI/MCP block + honest roadmap links -->
-        <div class="lg:col-span-5 space-y-6" data-reveal>
-          <div class="bg-[#171717] text-[#EDEDED] border border-[#343434] rounded-panel overflow-hidden">
-            <div class="px-4 py-3 border-b border-[#2C2C2C] bg-[#1E1E1E] flex items-center justify-between gap-3">
-              <div>
-                <p class="font-display font-semibold text-sm text-[#EDEDED]">photrez-agent MCP</p>
-                <p class="text-xs text-[#A3A3A3]">Headless .ptz automation over stdio (v0.2.0)</p>
-              </div>
-              <button
-                id="copy-mcp-btn"
-                type="button"
-                class="inline-flex items-center justify-center min-h-[44px] px-3.5 text-xs font-semibold text-[#EDEDED] bg-[#2A2A2A] hover:bg-[#363636] border border-[#5C5C5C] rounded-control transition-colors duration-150 whitespace-nowrap"
-              >
-                Copy JSON
-              </button>
-            </div>
-            <pre class="p-4 text-xs font-mono leading-relaxed text-[#DCDCDC] overflow-x-auto"><code id="mcp-snippet-code">{UPCOMING_RELEASE.mcpSnippet}</code></pre>
-            <div class="px-4 py-3 border-t border-[#2A2A2A] bg-[#1B1B1B] text-xs text-[#A8A8A8]">
-              Paths outside <code class="font-mono text-[#F4A536]">--read-root</code> and <code class="font-mono text-[#F4A536]">--write-root</code> are refused. Live editor edits require explicit session consent.
-            </div>
-          </div>
+        <div class="lg:col-span-6 space-y-4">
+          <figure class="rounded-panel overflow-hidden border border-black/15 dark:border-white/15 bg-[#151516] shadow-[0_16px_44px_-20px_rgba(0,0,0,0.28)]">
+            <img
+              src="/screenshots/workspace-newdoc.png"
+              alt="Photrez v0.2.0 native GPUI New Document dialog with Paper, Social Media, Web and Video, and Photography presets."
+              width="1584"
+              height="932"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto block"
+            />
+          </figure>
+          <p class="text-xs text-ink-muted leading-relaxed">
+            New Document preset dialog in the native Rust + GPUI build. Existing v0.1.0 .ptz projects remain compatible.
+          </p>
 
-          <div class="bg-surface border border-line-hairline rounded-panel p-5 sm:p-6">
-            <h3 class="font-display font-bold text-base text-ink-primary">Follow v0.2.0 progress</h3>
-            <p class="mt-1.5 text-sm text-ink-secondary leading-relaxed">
-              Projects created in v0.1.0 stay compatible when v0.2.0 ships. Read the live architecture notes or watch the changelog on GitHub.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-3">
-              <a
-                href={SITE_META.changelogUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center min-h-[44px] px-4 text-sm font-semibold text-ink-primary bg-recessed border border-line-control hover:bg-canvas rounded-control transition-colors duration-150"
-              >
-                Read Changelog
-              </a>
-              <a
-                href={SITE_META.architectureUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center min-h-[44px] px-4 text-sm font-semibold text-accent-ink hover:underline"
-              >
-                Architecture Docs
-              </a>
+          <!-- Clean collapsible MCP config so developers have exact setup without cluttering visual flow -->
+          <details class="border border-line-hairline rounded-panel bg-canvas">
+            <summary class="flex items-center justify-between gap-3 px-4 py-3.5 min-h-[48px] cursor-pointer list-none text-sm font-semibold text-ink-primary hover:text-accent-ink transition-colors duration-150">
+              <span>photrez-agent MCP config (v0.2.0)</span>
+              <span class="font-mono text-xs text-ink-muted shrink-0">Show JSON</span>
+            </summary>
+            <div class="border-t border-line-hairline p-4 bg-recessed rounded-b-panel">
+              <div class="flex items-center justify-between gap-3 mb-2">
+                <span class="text-xs text-ink-muted">Explicit read/write roots enforced by photrez-agent.</span>
+                <button
+                  id="copy-mcp-btn"
+                  type="button"
+                  class="inline-flex items-center justify-center min-h-[44px] px-3.5 text-xs font-semibold text-ink-primary bg-canvas border border-line-control hover:bg-surface rounded-control shrink-0"
+                >
+                  Copy JSON
+                </button>
+              </div>
+              <pre class="p-3.5 rounded-control bg-canvas border border-line-hairline text-xs font-mono text-ink-primary overflow-x-auto leading-relaxed"><code id="mcp-snippet-code">{UPCOMING_RELEASE.mcpSnippet}</code></pre>
             </div>
-          </div>
+          </details>
         </div>
       </div>
     </div>

@@ -10,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = `Photrez ${CURRENT_RELEASE.tag}: Native Image Editor for Layered Work`,
-  description = 'Photrez is a local-first desktop image editor for layered work. Raster layers, selections, brush, print, and PNG/JPEG/WebP export with no account and no telemetry.',
+  title = `Photrez ${CURRENT_RELEASE.tag}: Offline Desktop Image Editor`,
+  description = 'Photrez is an open-source desktop image editor for layered work. Layers, brush, selections, print, and flat export with no account and no cloud uploads.',
   image = `${SITE_META.siteUrl}/screenshots/workspace-layers.png`,
   canonicalUrl = `${SITE_META.siteUrl}/`,
 } = Astro.props;
@@ -52,8 +52,8 @@ const jsonLdSchema = JSON.stringify({
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E0E10" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
@@ -70,57 +70,30 @@ const jsonLdSchema = JSON.stringify({
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
     <script type="application/ld+json" set:html={jsonLdSchema} />
 
-    <!-- Prevent theme flash: default Light Mode (Archival Studio), honor explicit saved Dark choice -->
     <script is:inline>
       (function () {
         try {
-          var saved = localStorage.getItem('photrez-theme');
-          if (saved === 'dark') {
+          if (localStorage.getItem('photrez-theme') === 'dark') {
             document.documentElement.classList.add('dark');
           }
-          document.documentElement.classList.add('js-ready');
-        } catch (e) {
-          document.documentElement.classList.add('js-ready');
-        }
+        } catch (e) {}
       })();
     </script>
   </head>
-  <body class="min-h-screen flex flex-col antialiased selection:bg-accent-fill selection:text-accent-onfill">
+  <body class="min-h-screen flex flex-col antialiased selection:bg-[#F5A623] selection:text-[#111112]">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-accent-fill focus:text-accent-onfill focus:px-4 focus:py-2.5 focus:rounded-control focus:text-sm focus:font-semibold"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-btn-primary focus:text-btn-primary-text focus:px-4 focus:py-2.5 focus:rounded-control focus:text-sm focus:font-semibold"
     >
       Skip to main content
     </a>
 
     <slot />
-
-    <script>
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-
-      if (prefersReduced || !('IntersectionObserver' in window)) {
-        nodes.forEach((el) => el.classList.add('is-visible'));
-      } else {
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                io.unobserve(entry.target);
-              }
-            });
-          },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
-        );
-        nodes.forEach((el) => io.observe(el));
-      }
-    </script>
   </body>
 </html>

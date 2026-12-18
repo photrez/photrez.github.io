@@ -5,7 +5,6 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Bricolage Grotesque"', 'system-ui', '-apple-system', 'sans-serif'],
         sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
       },
@@ -13,7 +12,6 @@ export default {
         canvas: 'var(--bg-canvas)',
         surface: 'var(--bg-surface)',
         recessed: 'var(--bg-recessed)',
-        well: 'var(--bg-well)',
         ink: {
           primary: 'var(--ink-primary)',
           secondary: 'var(--ink-secondary)',
@@ -25,14 +23,17 @@ export default {
         },
         accent: {
           ink: 'var(--accent-ink)',
-          fill: 'var(--accent-fill)',
-          hover: 'var(--accent-hover)',
-          onfill: 'var(--accent-on-fill)',
+          motif: 'var(--accent-motif)',
+        },
+        btn: {
+          primary: 'var(--btn-primary-bg)',
+          'primary-hover': 'var(--btn-primary-hover)',
+          'primary-text': 'var(--btn-primary-text)',
         },
       },
       borderRadius: {
-        control: '6px',
-        panel: '10px',
+        control: '8px',
+        panel: '12px',
       },
     },
   },

@@ -1,239 +1,218 @@
 ---
-import { CURRENT_RELEASE, WORKSPACE_SCENARIOS } from '../data/release';
+import { CURRENT_RELEASE, SITE_META, WORKSPACE_VIEWS } from '../data/release';
 
-const initialScenario = WORKSPACE_SCENARIOS[0];
+const initialView = WORKSPACE_VIEWS[0];
 ---
 
-<section id="top" class="pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28 border-b border-line-hairline">
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Asymmetric editorial hero header -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
-      <div class="lg:col-span-7">
-        <h1 class="font-display font-bold tracking-[-0.03em] text-ink-primary leading-[1.03] text-[clamp(2.4rem,5.4vw,4.4rem)]">
-          Edit layers locally.<br />
-          Keep your files yours.
-        </h1>
+<section id="top" class="pt-12 pb-16 sm:pt-20 sm:pb-24">
+  <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Centered, balanced hero copy -->
+    <div class="max-w-[740px] mx-auto text-center">
+      <h1 class="font-extrabold tracking-[-0.035em] text-ink-primary leading-[1.09] text-[clamp(2.25rem,5.2vw,3.95rem)]">
+        The offline image editor for{' '}
+        <span class="transform-motif">
+          layered work
+          <span class="handle handle-tl" aria-hidden="true"></span>
+          <span class="handle handle-tr" aria-hidden="true"></span>
+          <span class="handle handle-bl" aria-hidden="true"></span>
+          <span class="handle handle-br" aria-hidden="true"></span>
+        </span>
+      </h1>
+
+      <p class="mt-5 sm:mt-6 text-base sm:text-[18px] leading-relaxed text-ink-secondary max-w-[560px] mx-auto">
+        Layers, brush, selections, print, and flat export on your desktop. No account, no cloud uploads, nothing to pay.
+      </p>
+
+      <div class="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          id="hero-download-cta"
+          href="#download"
+          class="inline-flex items-center justify-center min-h-[46px] px-6 text-sm sm:text-[15px] font-semibold text-btn-primary-text bg-btn-primary hover:bg-btn-primary-hover rounded-control transition-colors duration-150"
+        >
+          Download {CURRENT_RELEASE.tag}
+        </a>
+        <a
+          href={SITE_META.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center min-h-[46px] px-5 text-sm sm:text-[15px] font-semibold text-ink-primary bg-canvas border border-line-control hover:bg-surface rounded-control transition-colors duration-150"
+        >
+          View on GitHub
+        </a>
       </div>
 
-      <div class="lg:col-span-5 lg:pb-1">
-        <p class="text-base sm:text-[17px] leading-relaxed text-ink-secondary max-w-md">
-          Photrez is an open-source desktop image editor for layered work. Raster layers, selections, brush, print, and flat export in one offline application with no account and no telemetry.
-        </p>
-
-        <div class="mt-6 flex flex-wrap items-center gap-3">
-          <a
-            id="hero-download-cta"
-            href="#download"
-            class="inline-flex items-center justify-center min-h-[48px] px-6 text-sm sm:text-[15px] font-semibold text-accent-onfill bg-accent-fill hover:bg-accent-hover rounded-control transition-colors duration-150"
-          >
-            Download {CURRENT_RELEASE.tag}
-          </a>
-          <a
-            href="#v02-native"
-            class="inline-flex items-center justify-center min-h-[48px] px-5 text-sm sm:text-[15px] font-semibold text-ink-primary bg-surface border border-line-control hover:bg-recessed rounded-control transition-colors duration-150"
-          >
-            See v0.2.0 Native Update
-          </a>
-        </div>
-
-        <p class="mt-4 text-xs sm:text-[13px] text-ink-muted tabular-nums">
-          {CURRENT_RELEASE.tag} stable today: Windows 2.89 MB, macOS 3.85 MB, Linux 4.07 MB. AGPL-3.0 open source.
-        </p>
-      </div>
+      <p class="mt-4 text-xs sm:text-[13px] text-ink-muted tabular-nums">
+        {CURRENT_RELEASE.tag} stable · Windows, macOS &amp; Linux · Open source ({SITE_META.licenseName})
+      </p>
     </div>
 
-    <!-- Calibrated Darkroom Stage -->
+    <!-- Unadorned floating real Photrez desktop window (zero fake browser chrome above it) -->
     <div id="workspace" class="mt-10 sm:mt-14 scroll-mt-24">
-      <div class="crop-frame bg-well text-[#EDEDED] rounded-panel border border-[#2F2F2F] shadow-[0_18px_48px_-20px_rgba(0,0,0,0.45)] overflow-hidden">
-        <!-- Docked scenario switcher bar -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 sm:px-4 py-2 sm:py-0 border-b border-[#2B2B2B] bg-[#1A1A1A]">
+      <div class="rounded-panel overflow-hidden border border-black/15 dark:border-white/15 bg-[#151516] shadow-[0_24px_64px_-24px_rgba(0,0,0,0.34)]">
+        {WORKSPACE_VIEWS.map((view, idx) => (
           <div
-            role="tablist"
-            aria-label="Photrez workspace captures"
-            class="grid grid-cols-2 sm:flex items-center gap-1 w-full sm:w-auto"
+            id={`view-panel-${view.id}`}
+            role="tabpanel"
+            aria-labelledby={`view-tab-${view.id}`}
+            data-view-panel={view.id}
+            hidden={idx !== 0}
           >
-            {WORKSPACE_SCENARIOS.map((scenario, idx) => (
-              <button
-                type="button"
-                role="tab"
-                id={`tab-${scenario.id}`}
-                aria-selected={idx === 0 ? 'true' : 'false'}
-                aria-controls={`panel-${scenario.id}`}
-                data-scenario-tab={scenario.id}
-                class:list={[
-                  'relative inline-flex items-center justify-center sm:justify-start whitespace-nowrap min-h-[46px] px-3 sm:px-3.5 text-xs sm:text-[13px] font-medium transition-colors duration-150',
-                  idx === 0
-                    ? 'text-[#F5F5F5] border-b-2 border-[#F4A536]'
-                    : 'text-[#A3A3A3] hover:text-[#EDEDED] border-b-2 border-transparent',
-                ]}
-              >
-                <span class="lg:hidden">{scenario.shortLabel}</span>
-                <span class="hidden lg:inline">{scenario.label}</span>
-              </button>
-            ))}
+            <img
+              src={view.image}
+              alt={view.alt}
+              width="1584"
+              height="932"
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              class="w-full h-auto block"
+            />
           </div>
+        ))}
+      </div>
+
+      <!-- Quiet view switcher + honest version note below the app window -->
+      <div class="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-4">
+        <div class="flex items-center gap-0.5 sm:gap-1" role="tablist" aria-label="Application screenshots">
+          {WORKSPACE_VIEWS.map((view, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`view-tab-${view.id}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`view-panel-${view.id}`}
+              data-view-tab={view.id}
+              data-view-note={view.note}
+              class:list={[
+                'inline-flex items-center justify-center whitespace-nowrap min-h-[44px] px-2.5 sm:px-3.5 text-xs sm:text-sm font-medium border-b-2 transition-colors duration-150',
+                idx === 0
+                  ? 'text-ink-primary border-accent-ink'
+                  : 'text-ink-muted hover:text-ink-primary border-transparent',
+              ]}
+            >
+              {view.label}
+            </button>
+          ))}
 
           <button
             id="open-lightbox-btn"
             type="button"
-            class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 sm:my-1 text-xs font-medium text-[#D4D4D4] hover:text-[#FFFFFF] bg-[#242424] hover:bg-[#2E2E2E] border border-[#454545] rounded-control transition-colors duration-150 whitespace-nowrap"
+            class="inline-flex items-center justify-center whitespace-nowrap min-h-[44px] px-2.5 sm:px-3.5 text-xs sm:text-sm font-medium text-ink-muted hover:text-ink-primary transition-colors duration-150"
           >
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            Inspect full size
+            Full size
           </button>
         </div>
 
-        <!-- Real application screenshot panels -->
-        <div class="relative bg-[#141414]">
-          {WORKSPACE_SCENARIOS.map((scenario, idx) => (
-            <div
-              id={`panel-${scenario.id}`}
-              role="tabpanel"
-              aria-labelledby={`tab-${scenario.id}`}
-              data-scenario-panel={scenario.id}
-              hidden={idx !== 0}
-            >
-              <div class="p-2 sm:p-3">
-                <img
-                  src={scenario.image}
-                  alt={scenario.alt}
-                  width="1584"
-                  height="932"
-                  loading={idx === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  class="w-full h-auto block rounded-[6px] border border-[#2C2C2C]"
-                />
-              </div>
-
-              <div class="px-4 sm:px-5 py-3.5 border-t border-[#262626] bg-[#181818] flex flex-col md:flex-row md:items-center justify-between gap-2.5 text-xs sm:text-[13px]">
-                <p class="text-[#DCDCDC] leading-relaxed">
-                  {scenario.caption}
-                </p>
-                <p class="text-[#A8A8A8] md:text-right shrink-0 max-w-md">
-                  <span class={scenario.availability === 'v0.1.0' ? 'text-[#7DD3A8] font-medium' : 'text-[#F4A536] font-medium'}>
-                    {scenario.availability === 'v0.1.0' ? 'In v0.1.0' : 'v0.2.0 Preview'}:
-                  </span>{' '}
-                  {scenario.availabilityText}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <p id="workspace-caption" class="text-xs sm:text-[13px] text-ink-muted lg:text-right max-w-lg leading-relaxed">
+          {initialView.note}
+        </p>
       </div>
     </div>
   </div>
 
-  <!-- Escape-closable full-resolution screenshot lightbox -->
+  <!-- Escape-closable full-size screenshot dialog -->
   <dialog
     id="screenshot-lightbox"
-    aria-label="Full size Photrez screenshot preview"
-    class="w-[min(96vw,1480px)] max-h-[94vh] p-0 bg-[#141414] text-[#EDEDED] border border-[#3C3C3C] rounded-panel backdrop:bg-black/80"
+    aria-label="Full size Photrez screenshot"
+    class="w-[min(96vw,1480px)] max-h-[94vh] p-0 bg-[#141415] text-[#F4F4F5] border border-[#323236] rounded-panel backdrop:bg-black/80"
   >
-    <div class="flex items-center justify-between gap-4 px-4 py-3 border-b border-[#2C2C2C] bg-[#1A1A1A]">
-      <p id="lightbox-caption" class="text-xs sm:text-sm text-[#DCDCDC] truncate">
-        {initialScenario.caption}
+    <div class="flex items-center justify-between gap-4 px-4 py-3 border-b border-[#27272B] bg-[#18181B]">
+      <p id="lightbox-caption" class="text-xs sm:text-sm text-[#D4D4D8] truncate">
+        {initialView.note}
       </p>
       <button
         id="close-lightbox-btn"
         type="button"
-        class="inline-flex items-center justify-center min-h-[44px] px-4 text-xs sm:text-sm font-semibold text-[#EDEDED] bg-[#282828] hover:bg-[#363636] border border-[#525252] rounded-control shrink-0"
+        class="inline-flex items-center justify-center min-h-[44px] px-4 text-xs sm:text-sm font-semibold text-[#F4F4F5] bg-[#27272B] hover:bg-[#323238] border border-[#52525B] rounded-control shrink-0"
       >
         Close (Esc)
       </button>
     </div>
     <div class="p-2 sm:p-4 overflow-auto max-h-[calc(94vh-68px)]">
-      <img
-        id="lightbox-image"
-        src={initialScenario.image}
-        alt={initialScenario.alt}
-        class="w-full h-auto block rounded"
-      />
+      <img id="lightbox-image" src={initialView.image} alt={initialView.alt} class="w-full h-auto block rounded" />
     </div>
   </dialog>
 </section>
 
 <script>
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-scenario-tab]'));
-  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-scenario-panel]'));
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-view-tab]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-view-panel]'));
+  const captionEl = document.getElementById('workspace-caption');
   const lightbox = document.getElementById('screenshot-lightbox') as HTMLDialogElement | null;
-  const openLightboxBtn = document.getElementById('open-lightbox-btn');
-  const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+  const openBtn = document.getElementById('open-lightbox-btn');
+  const closeBtn = document.getElementById('close-lightbox-btn');
   const lightboxImg = document.getElementById('lightbox-image') as HTMLImageElement | null;
   const lightboxCaption = document.getElementById('lightbox-caption');
 
-  let activeId = tabs[0]?.dataset.scenarioTab ?? '';
+  let activeId = tabs[0]?.dataset.viewTab ?? '';
 
-  function selectScenario(id: string) {
+  function selectView(id: string) {
     activeId = id;
     tabs.forEach((tab) => {
-      const isSelected = tab.dataset.scenarioTab === id;
-      tab.setAttribute('aria-selected', String(isSelected));
-      tab.classList.toggle('text-[#F5F5F5]', isSelected);
-      tab.classList.toggle('border-[#F4A536]', isSelected);
-      tab.classList.toggle('text-[#A3A3A3]', !isSelected);
-      tab.classList.toggle('border-transparent', !isSelected);
+      const selected = tab.dataset.viewTab === id;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.classList.toggle('text-ink-primary', selected);
+      tab.classList.toggle('border-accent-ink', selected);
+      tab.classList.toggle('text-ink-muted', !selected);
+      tab.classList.toggle('border-transparent', !selected);
+      if (selected && captionEl && tab.dataset.viewNote) {
+        captionEl.textContent = tab.dataset.viewNote;
+      }
     });
     panels.forEach((panel) => {
-      panel.hidden = panel.dataset.scenarioPanel !== id;
+      panel.hidden = panel.dataset.viewPanel !== id;
     });
   }
 
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {
-      const id = tab.dataset.scenarioTab;
-      if (id) selectScenario(id);
+      if (tab.dataset.viewTab) selectView(tab.dataset.viewTab);
     });
-
     tab.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault();
         const dir = e.key === 'ArrowRight' ? 1 : -1;
         const next = tabs[(index + dir + tabs.length) % tabs.length];
         next.focus();
-        if (next.dataset.scenarioTab) selectScenario(next.dataset.scenarioTab);
+        if (next.dataset.viewTab) selectView(next.dataset.viewTab);
       }
     });
   });
 
-  openLightboxBtn?.addEventListener('click', () => {
+  openBtn?.addEventListener('click', () => {
     if (!lightbox) return;
-    const activePanel = panels.find((p) => p.dataset.scenarioPanel === activeId);
+    const activePanel = panels.find((p) => p.dataset.viewPanel === activeId);
     const img = activePanel?.querySelector('img');
-    const caption = activePanel?.querySelector('p');
     if (lightboxImg && img) {
       lightboxImg.src = img.currentSrc || img.src;
       lightboxImg.alt = img.alt;
     }
-    if (lightboxCaption && caption) {
-      lightboxCaption.textContent = caption.textContent;
+    if (lightboxCaption && captionEl) {
+      lightboxCaption.textContent = captionEl.textContent;
     }
     lightbox.showModal();
   });
 
-  closeLightboxBtn?.addEventListener('click', () => {
+  closeBtn?.addEventListener('click', () => {
     lightbox?.close();
-    openLightboxBtn?.focus();
+    openBtn?.focus();
   });
 
   lightbox?.addEventListener('click', (e) => {
     if (e.target === lightbox) {
       lightbox.close();
-      openLightboxBtn?.focus();
+      openBtn?.focus();
     }
   });
 
-  // Update primary hero CTA text for detected OS while preserving real anchor link
   const heroCta = document.getElementById('hero-download-cta');
   if (heroCta) {
     const ua = navigator.userAgent.toLowerCase();
     if (ua.includes('mac os') || ua.includes('macintosh')) {
-      heroCta.textContent = 'Download v0.1.0 for macOS';
+      heroCta.textContent = 'Download for macOS';
     } else if (ua.includes('linux') && !ua.includes('android')) {
-      heroCta.textContent = 'Download v0.1.0 for Linux';
+      heroCta.textContent = 'Download for Linux';
     } else if (ua.includes('windows')) {
-      heroCta.textContent = 'Download v0.1.0 for Windows';
+      heroCta.textContent = 'Download for Windows';
     }
   }
 </script>

@@ -44,8 +44,6 @@ export interface FaqItem {
 
 /**
  * Single source of truth for Photrez releases and site facts.
- * When promoting v0.2.0 to stable, update CURRENT_RELEASE and set
- * UPCOMING_RELEASE.visible = false.
  */
 export const SITE_META = {
   name: 'Photrez',
@@ -60,27 +58,29 @@ export const SITE_META = {
 } as const;
 
 export const CURRENT_RELEASE = {
-  version: '0.1.0',
-  tag: 'v0.1.0',
-  publishedDate: '2026-08-06',
-  releaseUrl: 'https://github.com/photrez/photrez/releases/tag/v0.1.0',
-  checksumsUrl: 'https://github.com/photrez/photrez/releases/download/v0.1.0/SHA256SUMS',
-  checksumCommand: 'sha256sum -c SHA256SUMS',
+  version: '0.2.0',
+  tag: 'v0.2.0',
+  publishedDate: '2026-12-28',
+  releaseUrl: 'https://github.com/photrez/photrez/releases/tag/v0.2.0',
+  checksumFilename: 'sha256.sum',
+  checksumsUrl: 'https://github.com/photrez/photrez/releases/download/v0.2.0/sha256.sum',
+  checksumCommand: 'sha256sum -c sha256.sum',
   signingNote:
-    'Release installers are unsigned, so Windows SmartScreen or macOS Gatekeeper may ask to confirm on first launch. Verify checksums with SHA256SUMS before running.',
+    'Portable archives are unsigned, so Windows SmartScreen or macOS Gatekeeper may ask to confirm on first launch. Verify checksums with sha256.sum before running.',
   platforms: [
     {
       id: 'windows',
       name: 'Windows',
       requirement: 'Windows 10 / 11 (64-bit)',
-      installNote: 'NSIS setup installer with in-place upgrades and native Windows printing.',
+      installNote:
+        'Extract anywhere and run photrez.exe (no installer). If upgrading from v0.1.0, uninstall the v0.1.0 installer first because both share %LOCALAPPDATA%\\photrez.',
       artifacts: [
         {
           label: 'Download for Windows',
-          filename: 'Photrez_0.1.0_x64-setup.exe',
-          size: '2.89 MB',
-          url: 'https://github.com/photrez/photrez/releases/download/v0.1.0/Photrez_0.1.0_x64-setup.exe',
-          formatNote: 'x64 NSIS installer',
+          filename: 'photrez-x86_64-pc-windows-msvc.zip',
+          size: '9.16 MB',
+          url: 'https://github.com/photrez/photrez/releases/download/v0.2.0/photrez-x86_64-pc-windows-msvc.zip',
+          formatNote: 'Portable x64 .zip archive',
           recommended: true,
         },
       ],
@@ -89,52 +89,33 @@ export const CURRENT_RELEASE = {
       id: 'macos',
       name: 'macOS',
       requirement: 'macOS 12+ (Apple Silicon)',
-      installNote: 'Open the disk image and drag Photrez to Applications, or unpack the tar.gz archive.',
+      installNote:
+        'Extract the portable archive and run photrez. Includes LICENSE, NOTICE, and THIRD_PARTY.md.',
       artifacts: [
         {
-          label: 'Download DMG',
-          filename: 'Photrez_0.1.0_aarch64.dmg',
-          size: '3.85 MB',
-          url: 'https://github.com/photrez/photrez/releases/download/v0.1.0/Photrez_0.1.0_aarch64.dmg',
-          formatNote: 'Apple Silicon',
+          label: 'Download for macOS',
+          filename: 'photrez-aarch64-apple-darwin.tar.xz',
+          size: '5.10 MB',
+          url: 'https://github.com/photrez/photrez/releases/download/v0.2.0/photrez-aarch64-apple-darwin.tar.xz',
+          formatNote: 'Portable Apple Silicon .tar.xz',
           recommended: true,
-        },
-        {
-          label: 'Download tar.gz',
-          filename: 'Photrez_aarch64.app.tar.gz',
-          size: '3.76 MB',
-          url: 'https://github.com/photrez/photrez/releases/download/v0.1.0/Photrez_aarch64.app.tar.gz',
-          formatNote: 'App bundle archive',
         },
       ],
     },
     {
       id: 'linux',
       name: 'Linux',
-      requirement: 'Linux x86_64',
-      installNote: 'Install via native distro package or run the standalone AppImage.',
+      requirement: 'Linux x86_64 (X11 or Wayland)',
+      installNote:
+        'Extract the portable archive and run photrez. Requires fontconfig/freetype and a Vulkan or OpenGL driver.',
       artifacts: [
         {
-          label: 'Download .deb',
-          filename: 'Photrez_0.1.0_amd64.deb',
-          size: '4.07 MB',
-          url: 'https://github.com/photrez/photrez/releases/download/v0.1.0/Photrez_0.1.0_amd64.deb',
-          formatNote: 'Debian / Ubuntu',
+          label: 'Download for Linux',
+          filename: 'photrez-x86_64-unknown-linux-gnu.tar.xz',
+          size: '8.60 MB',
+          url: 'https://github.com/photrez/photrez/releases/download/v0.2.0/photrez-x86_64-unknown-linux-gnu.tar.xz',
+          formatNote: 'Portable Linux x64 .tar.xz',
           recommended: true,
-        },
-        {
-          label: 'Download .rpm',
-          filename: 'Photrez-0.1.0-1.x86_64.rpm',
-          size: '4.07 MB',
-          url: 'https://github.com/photrez/photrez/releases/download/v0.1.0/Photrez-0.1.0-1.x86_64.rpm',
-          formatNote: 'Fedora / RHEL',
-        },
-        {
-          label: 'Download AppImage',
-          filename: 'Photrez_0.1.0_amd64.AppImage',
-          size: '78.6 MB',
-          url: 'https://github.com/photrez/photrez/releases/download/v0.1.0/Photrez_0.1.0_amd64.AppImage',
-          formatNote: 'Portable Linux',
         },
       ],
     },
@@ -147,59 +128,59 @@ export const WORKSPACE_VIEWS: WorkspaceView[] = [
     label: 'Workspace',
     image: '/screenshots/workspace-layers.png',
     alt: 'Photrez native desktop workspace editing Alpine_Study with multiple raster layers, live Properties transform fields, Layers thumbnails, and Navigator.',
-    note: 'Multi-layer editing in Photrez (captured from the v0.2.0 native GPUI build; v0.1.0 stable is available to download today).',
+    note: 'Multi-layer editing in Photrez v0.2.0 with native Rust + GPUI panels, live Properties transform fields, Layers thumbnails, and Navigator.',
   },
   {
     id: 'adjustments',
     label: 'Adjustments',
     image: '/screenshots/workspace-adjustments.png',
     alt: 'Photrez Adjustments panel open on Studio_Study showing active Brightness, Contrast, and Saturation sliders.',
-    note: 'Per-layer Brightness, Contrast, and Saturation sliders with single-step undo history (available in v0.1.0 and v0.2.0).',
+    note: 'Per-layer Brightness, Contrast, and Saturation sliders with single-step undo history and live canvas preview.',
   },
   {
     id: 'export',
     label: 'Export',
     image: '/screenshots/workspace-export.png',
     alt: 'Photrez Export Image dialog open over Alpine_Study with PNG, JPEG, and WebP output options.',
-    note: 'Export flat composites as PNG, JPEG, or WebP, or save layered projects as .ptz (available in v0.1.0 and v0.2.0).',
+    note: 'Multi-format Save / Save As and Quick Export to PNG, JPEG, lossless WebP, or layered .ptz v3 projects.',
   },
 ];
 
 export const CORE_FEATURES: FeatureCell[] = [
   {
-    title: 'Layered editing',
+    title: 'Native Rust + GPUI engine',
     description:
-      'Add, duplicate, rename, lock, reorder, merge, and flatten layers with live thumbnails, blend modes, opacity, and labelled undo/redo history.',
-    meta: 'v0.1.0',
+      'Sparse 256 px copy-on-write tiled canvas with a Windows Direct3D 11 GPU viewport, CPU fallback, and Settings -> Performance controls.',
+    meta: 'v0.2.0',
   },
   {
-    title: 'Focused tool rail',
+    title: 'Text, 10 Shapes, and 12 blend modes',
     description:
-      'Move (V), rectangular and elliptical marquees (M), Crop (C), Eyedropper (I), Brush (B), Eraser (E), Paint Bucket (G), and Gradient with snapping guides.',
-    meta: 'v0.1.0',
+      'Re-editable point and area Text with a searchable font picker, 10 parametric Shapes (11 presets), and identical 12-mode compositing across preview, print, and export.',
+    meta: 'v0.2.0',
   },
   {
-    title: 'Color adjustments',
+    title: 'Focused tool rail and adjustments',
     description:
-      'Adjust per-layer Brightness, Contrast, and Saturation non-destructively. Each slider drag commits one clean step to history.',
-    meta: 'v0.1.0',
+      'Move (V), Marquee (M), Crop (C), Eyedropper (I), Brush (B), Eraser (E), Paint Bucket (G), Gradient, Shapes, and Text with non-destructive per-layer adjustments.',
+    meta: 'v0.2.0',
   },
   {
-    title: 'Open .ptz projects',
+    title: 'Multi-format Save and Quick Export',
     description:
-      'Save full layered work to .ptz files (backward-compatible from v0.1.0 onward) and export flat PNG, JPEG, or WebP copies. PSD is not supported.',
-    meta: 'v0.1.0',
+      'Save or Save As .ptz v3 (backward-compatible from v0.1.0), PNG, JPEG, or lossless WebP, plus Quick Export and async save progress.',
+    meta: 'v0.2.0',
   },
   {
-    title: 'Direct print pipeline',
+    title: 'Live Print preview on Windows',
     description:
-      'Print directly on Windows at 300 DPI with paper-size presets, orientation, scale, and copy controls built into the print dialog.',
-    meta: 'Windows · v0.1.0',
+      'Interactive paper preview with drag reposition, 300 PPI physical scale, editable margins, and native Windows Print Settings... (DocumentPropertiesW).',
+    meta: 'Windows · v0.2.0',
   },
   {
-    title: 'Offline by default',
+    title: '15 languages, offline by default',
     description:
-      'Your files stay on disk with 60-second local crash autosave recovery. No account creation, no subscription, and no telemetry.',
+      'English, Indonesian, 7 international locales, and 6 Indonesian regional locales with configurable local async autosave. No account, no telemetry.',
     meta: 'AGPL-3.0',
   },
 ];
@@ -210,7 +191,7 @@ export const SUPPORTED_FORMATS: FormatRow[] = [
     extension: '.ptz',
     importSupport: 'Yes',
     exportSupport: 'Yes',
-    notes: 'Native layered project format, backward-compatible from v0.1.0 onward.',
+    notes: 'Format v3, backward-compatible from v0.1.0. Keeps layers, shapes, and re-editable text.',
   },
   {
     format: 'PNG',
@@ -224,14 +205,14 @@ export const SUPPORTED_FORMATS: FormatRow[] = [
     extension: '.jpg, .jpeg',
     importSupport: 'Yes',
     exportSupport: 'Yes',
-    notes: 'Quality slider on export.',
+    notes: 'Quality setting on Save and Export.',
   },
   {
     format: 'WebP',
     extension: '.webp',
     importSupport: 'Yes',
     exportSupport: 'Yes',
-    notes: 'Flat export supported.',
+    notes: 'Uses the lossless export path.',
   },
   {
     format: 'BMP',
@@ -250,16 +231,16 @@ export const UPCOMING_RELEASE = {
     'v0.2.0 rebuilds Photrez into a single native Rust + GPUI process. No embedded browser engine, no JavaScript runtime, and no IPC bridge between the UI and photrez-core.',
   highlights: [
     {
-      title: 'Single native Rust + GPUI process',
-      detail: 'Window chrome, menus, canvas, and panels run directly alongside photrez-core with fewer Linux runtime dependencies.',
+      title: 'Single native Rust + GPUI process + D3D11 GPU viewport',
+      detail: 'Window chrome, menus, canvas, and panels run directly alongside photrez-core with a Windows D3D11 GPU viewport and Settings -> Performance controls.',
     },
     {
       title: 'Re-editable Text and 10 parametric Shapes',
-      detail: 'Keep font, fill, stroke, and alignment editable inside .ptz v3 projects, alongside ten parametric vector shape kinds.',
+      detail: 'Keep font, 9 CSS weights, fill, stroke, and alignment editable inside .ptz v3 projects, alongside 10 parametric shape kinds and 11 option-bar presets.',
     },
     {
-      title: 'All 12 blend modes and 3 UI languages',
-      detail: 'Identical compositing across preview, print, and export, plus English, Indonesian, and Banjar interface catalogs.',
+      title: 'All 12 blend modes and 15 UI languages',
+      detail: 'Identical compositing across preview, print, and export, plus English, Indonesian, 7 international locales, and 6 Indonesian regional locales.',
     },
     {
       title: 'photrez-agent CLI and MCP server',
@@ -295,14 +276,14 @@ export const PRODUCT_FAQS: FaqItem[] = [
       'No. Layered documents use the open .ptz project format, and PNG, JPEG, WebP, and BMP images open as raster layers. PSD is not implemented.',
   },
   {
-    question: 'What is the difference between Save and Export?',
+    question: 'What is the difference between Save, Save As, and Export?',
     answer:
-      'Save (Ctrl+S) keeps your layers inside a .ptz project file. Export (Ctrl+Alt+E) writes a flat PNG, JPEG, or WebP file ready to share.',
+      'Save (Ctrl+S) writes back to your .ptz project (or single-layer flat image). Save As supports .ptz, PNG, JPEG, and lossless WebP, while Export / Quick Export writes a flat copy ready to share.',
   },
   {
     question: 'Is there crash recovery for unsaved edits?',
     answer:
-      'Yes. While a document has unsaved changes, Photrez writes a local autosave copy every 60 seconds and offers recovery on next launch.',
+      'Yes. Photrez runs async local autosave (configurable in Settings -> Performance: Off, 1, 3, or 5 minutes; default 1 minute) and offers recovery on next launch.',
   },
   {
     question: 'Will v0.1.0 .ptz projects still open in v0.2.0?',

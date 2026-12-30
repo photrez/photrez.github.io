@@ -58,12 +58,12 @@ export const SITE_META = {
 } as const;
 
 export const CURRENT_RELEASE = {
-  version: '0.2.0',
-  tag: 'v0.2.0',
-  publishedDate: '2026-12-28',
-  releaseUrl: 'https://github.com/photrez/photrez/releases/tag/v0.2.0',
+  version: '0.2.1',
+  tag: 'v0.2.1',
+  publishedDate: '2026-12-30',
+  releaseUrl: 'https://github.com/photrez/photrez/releases/tag/v0.2.1',
   checksumFilename: 'SHA256SUMS',
-  checksumsUrl: 'https://github.com/photrez/photrez/releases/download/v0.2.0/SHA256SUMS',
+  checksumsUrl: 'https://github.com/photrez/photrez/releases/download/v0.2.1/SHA256SUMS',
   checksumCommand: 'sha256sum -c SHA256SUMS',
   signingNote:
     'Windows installers and archives are unsigned and macOS bundles are ad-hoc signed for Apple Silicon, so SmartScreen or Gatekeeper may ask to confirm on first launch. Verify downloads with SHA256SUMS or GitHub Build Provenance (gh attestation verify).',
@@ -73,21 +73,21 @@ export const CURRENT_RELEASE = {
       name: 'Windows',
       requirement: 'Windows 10 / 11 (64-bit)',
       installNote:
-        'Per-user NSIS installer into %LOCALAPPDATA%\\Programs\\Photrez (no administrator rights needed, registers .ptz file associations and Open with). Upgrading over v0.1.0 updates shortcuts cleanly without touching %APPDATA%\\photrez or %LOCALAPPDATA%\\photrez.',
+        'Per-user NSIS installer into %LOCALAPPDATA%\\Programs\\Photrez (no administrator rights needed, registers .ptz file associations and Open with). Upgrading in place updates shortcuts cleanly without touching %APPDATA%\\photrez or %LOCALAPPDATA%\\photrez; existing .ptz projects remain compatible.',
       artifacts: [
         {
           label: 'Download Installer',
-          filename: 'Photrez-0.2.0-x64-setup.exe',
-          size: '6.26 MB',
-          url: 'https://github.com/photrez/photrez/releases/download/v0.2.0/Photrez-0.2.0-x64-setup.exe',
+          filename: 'Photrez-0.2.1-x64-setup.exe',
+          size: '6.10 MB',
+          url: 'https://github.com/photrez/photrez/releases/download/v0.2.1/Photrez-0.2.1-x64-setup.exe',
           formatNote: 'Recommended · x64 NSIS installer',
           recommended: true,
         },
         {
           label: 'Portable .zip',
-          filename: 'Photrez-0.2.0-windows-x64-portable.zip',
-          size: '9.01 MB',
-          url: 'https://github.com/photrez/photrez/releases/download/v0.2.0/Photrez-0.2.0-windows-x64-portable.zip',
+          filename: 'Photrez-0.2.1-windows-x64-portable.zip',
+          size: '8.83 MB',
+          url: 'https://github.com/photrez/photrez/releases/download/v0.2.1/Photrez-0.2.1-windows-x64-portable.zip',
           formatNote: 'Portable x64 archive',
         },
       ],
@@ -101,17 +101,17 @@ export const CURRENT_RELEASE = {
       artifacts: [
         {
           label: 'Download .dmg',
-          filename: 'Photrez-0.2.0-macos-arm64.dmg',
-          size: '8.40 MB',
-          url: 'https://github.com/photrez/photrez/releases/download/v0.2.0/Photrez-0.2.0-macos-arm64.dmg',
+          filename: 'Photrez-0.2.1-macos-arm64.dmg',
+          size: '8.21 MB',
+          url: 'https://github.com/photrez/photrez/releases/download/v0.2.1/Photrez-0.2.1-macos-arm64.dmg',
           formatNote: 'Recommended · Apple Silicon .dmg',
           recommended: true,
         },
         {
           label: 'Portable .tar.gz',
-          filename: 'Photrez-0.2.0-macos-arm64-portable.tar.gz',
-          size: '7.67 MB',
-          url: 'https://github.com/photrez/photrez/releases/download/v0.2.0/Photrez-0.2.0-macos-arm64-portable.tar.gz',
+          filename: 'Photrez-0.2.1-macos-arm64-portable.tar.gz',
+          size: '7.48 MB',
+          url: 'https://github.com/photrez/photrez/releases/download/v0.2.1/Photrez-0.2.1-macos-arm64-portable.tar.gz',
           formatNote: 'Photrez.app archive',
         },
       ],
@@ -125,31 +125,31 @@ export const CURRENT_RELEASE = {
       artifacts: [
         {
           label: 'Download .deb',
-          filename: 'Photrez-0.2.0-linux-amd64.deb',
-          size: '9.50 MB',
-          url: 'https://github.com/photrez/photrez/releases/download/v0.2.0/Photrez-0.2.0-linux-amd64.deb',
+          filename: 'Photrez-0.2.1-linux-amd64.deb',
+          size: '9.51 MB',
+          url: 'https://github.com/photrez/photrez/releases/download/v0.2.1/Photrez-0.2.1-linux-amd64.deb',
           formatNote: 'Recommended · Debian / Ubuntu',
           recommended: true,
         },
         {
           label: 'Download .rpm',
-          filename: 'Photrez-0.2.0-linux-x86_64.rpm',
-          size: '12.09 MB',
-          url: 'https://github.com/photrez/photrez/releases/download/v0.2.0/Photrez-0.2.0-linux-x86_64.rpm',
+          filename: 'Photrez-0.2.1-linux-x86_64.rpm',
+          size: '12.19 MB',
+          url: 'https://github.com/photrez/photrez/releases/download/v0.2.1/Photrez-0.2.1-linux-x86_64.rpm',
           formatNote: 'Fedora / RHEL',
         },
         {
           label: 'Download AppImage',
-          filename: 'Photrez-0.2.0-linux-x86_64.AppImage',
-          size: '12.02 MB',
-          url: 'https://github.com/photrez/photrez/releases/download/v0.2.0/Photrez-0.2.0-linux-x86_64.AppImage',
+          filename: 'Photrez-0.2.1-linux-x86_64.AppImage',
+          size: '12.13 MB',
+          url: 'https://github.com/photrez/photrez/releases/download/v0.2.1/Photrez-0.2.1-linux-x86_64.AppImage',
           formatNote: 'Portable Linux AppImage',
         },
         {
           label: 'Portable .tar.xz',
-          filename: 'Photrez-0.2.0-linux-x64-portable.tar.xz',
-          size: '8.65 MB',
-          url: 'https://github.com/photrez/photrez/releases/download/v0.2.0/Photrez-0.2.0-linux-x64-portable.tar.xz',
+          filename: 'Photrez-0.2.1-linux-x64-portable.tar.xz',
+          size: '8.69 MB',
+          url: 'https://github.com/photrez/photrez/releases/download/v0.2.1/Photrez-0.2.1-linux-x64-portable.tar.xz',
           formatNote: 'Portable Linux x64 archive',
         },
       ],
@@ -162,61 +162,61 @@ export const WORKSPACE_VIEWS: WorkspaceView[] = [
     id: 'workspace',
     label: 'Workspace',
     image: '/screenshots/workspace-layers.png',
-    alt: 'Photrez native desktop workspace editing Alpine_Study with multiple raster layers, live Properties transform fields, Layers thumbnails, and Navigator.',
-    note: 'Multi-layer editing in Photrez v0.2.0 with native Rust + GPUI panels, live Properties transform fields, Layers thumbnails, and Navigator.',
+    alt: 'Photrez desktop workspace editing a multi-layer poster with live Properties transform fields, Layers thumbnails, and Navigator.',
+    note: 'Layered editing with live transform properties, layer thumbnails, blend modes, and an always-in-sync Navigator.',
   },
   {
     id: 'adjustments',
     label: 'Adjustments',
     image: '/screenshots/workspace-adjustments.png',
-    alt: 'Photrez Adjustments panel open on Studio_Study showing active Brightness, Contrast, and Saturation sliders.',
+    alt: 'Photrez Adjustments panel showing active Brightness, Contrast, and Saturation sliders over a layered composition.',
     note: 'Per-layer Brightness, Contrast, and Saturation sliders with single-step undo history and live canvas preview.',
   },
   {
     id: 'export',
     label: 'Export',
     image: '/screenshots/workspace-export.png',
-    alt: 'Photrez Export Image dialog open over Alpine_Study with PNG, JPEG, and WebP output options.',
-    note: 'Multi-format Save / Save As and Quick Export to PNG, JPEG, lossless WebP, or layered .ptz v3 projects.',
+    alt: 'Photrez Export Image dialog with PNG, JPEG, and WebP output options.',
+    note: 'Multi-format Save, Save As, and Quick Export to PNG, JPEG, lossless WebP, or layered .ptz projects.',
   },
 ];
 
 export const CORE_FEATURES: FeatureCell[] = [
   {
-    title: 'Native Rust + GPUI engine',
+    title: 'GPU-accelerated canvas',
     description:
-      'Sparse 256 px copy-on-write tiled canvas with a Windows Direct3D 11 GPU viewport, CPU fallback, and Settings -> Performance controls.',
-    meta: 'v0.2.0',
+      'Hardware-accelerated viewport rendering on Windows (Direct3D 11), macOS (Metal), and Linux (wgpu Vulkan / OpenGL ES 3.0) with a startup self-test, crash sentinel, and automatic CPU fallback.',
+    meta: 'Windows · macOS · Linux',
   },
   {
     title: 'Text, 10 Shapes, and 12 blend modes',
     description:
       'Re-editable point and area Text with a searchable font picker, 10 parametric Shapes (11 presets), and identical 12-mode compositing across preview, print, and export.',
-    meta: 'v0.2.0',
+    meta: 'Non-destructive',
   },
   {
     title: 'Focused tool rail and adjustments',
     description:
-      'Move (V), Marquee (M), Crop (C), Eyedropper (I), Brush (B), Eraser (E), Paint Bucket (G), Gradient, Shapes, and Text with non-destructive per-layer adjustments.',
-    meta: 'v0.2.0',
+      'Move (V), Marquee (M), Crop (C), Eyedropper (I), Brush (B), Eraser (E), Paint Bucket (G), Gradient, Shapes, and Text with selection-clipped painting and per-layer adjustments.',
+    meta: '10 tools',
   },
   {
     title: 'Multi-format Save and Quick Export',
     description:
-      'Save or Save As .ptz v3 (backward-compatible from v0.1.0), PNG, JPEG, or lossless WebP, plus Quick Export and async save progress.',
-    meta: 'v0.2.0',
+      'Save or Save As .ptz projects (backward-compatible from v0.1.0), PNG, JPEG, or lossless WebP, plus Quick Export and background save progress.',
+    meta: '.ptz · PNG · JPEG · WebP',
   },
   {
     title: 'Live Print preview on Windows',
     description:
       'Interactive paper preview with drag reposition, 300 PPI physical scale, editable margins, and native Windows Print Settings... (DocumentPropertiesW).',
-    meta: 'Windows · v0.2.0',
+    meta: 'Windows · 300 PPI',
   },
   {
     title: '15 languages, offline by default',
     description:
       'English, Indonesian, 7 international locales, and 6 Indonesian regional locales with configurable local async autosave. No account, no telemetry.',
-    meta: 'AGPL-3.0',
+    meta: 'Offline · AGPL-3.0',
   },
 ];
 
@@ -258,28 +258,32 @@ export const SUPPORTED_FORMATS: FormatRow[] = [
   },
 ];
 
-export const UPCOMING_RELEASE = {
+export const PERFORMANCE_OVERVIEW = {
   visible: true,
-  version: '0.2.0',
-  codename: 'The Native Update',
+  eyebrow: 'Built for daily work',
+  heading: 'Light on your machine, ready when you are',
   summary:
-    'v0.2.0 rebuilds Photrez into a single native Rust + GPUI process. No embedded browser engine, no JavaScript runtime, and no IPC bridge between the UI and photrez-core.',
+    'Photrez opens quickly, keeps memory bounded with sparse 256 px copy-on-write tiles, accelerates your canvas on Windows, macOS, and Linux, and keeps every .ptz project on your own disk.',
   highlights: [
     {
-      title: 'Single native Rust + GPUI process + D3D11 GPU viewport',
-      detail: 'Window chrome, menus, canvas, and panels run directly alongside photrez-core with a Windows D3D11 GPU viewport and Settings -> Performance controls.',
+      title: 'GPU-accelerated canvas with built-in safeguards',
+      detail:
+        'Direct3D 11 (Windows), Metal (macOS), and wgpu Vulkan/OpenGL ES 3.0 (Linux) default to Auto (GPU) with a 16x16 startup self-test, crash sentinel, automatic CPU fallback, and a live CPU Only toggle in Settings -> Performance.',
     },
     {
-      title: 'Re-editable Text and 10 parametric Shapes',
-      detail: 'Keep font, 9 CSS weights, fill, stroke, and alignment editable inside .ptz v3 projects, alongside 10 parametric shape kinds and 11 option-bar presets.',
+      title: 'Crisp 3-OS custom cursors and responsive workspace',
+      detail:
+        'DPI-aware Windows, Retina macOS, and Wayland/X11 Linux tool cursors follow GPUI hit-testing cleanly alongside a smooth brush ring overlay and selection-clipped painting.',
     },
     {
-      title: 'All 12 blend modes and 15 UI languages',
-      detail: 'Identical compositing across preview, print, and export, plus English, Indonesian, 7 international locales, and 6 Indonesian regional locales.',
+      title: 'Text, 10 Shapes, 12 blend modes, and 15 languages',
+      detail:
+        'Keep Text and parametric Shapes re-editable inside .ptz projects, composite identically across preview, print, and export, and work in 15 shipped UI locales.',
     },
     {
-      title: 'photrez-agent CLI and MCP server',
-      detail: 'Automate layered .ptz creation and PNG rendering headlessly over stdio MCP with explicit read/write root limits.',
+      title: 'photrez-agent CLI and MCP automation',
+      detail:
+        'Automate layered .ptz creation and PNG rendering headlessly over stdio MCP with explicit read/write root limits.',
     },
   ],
   mcpSnippet: `{
@@ -321,8 +325,8 @@ export const PRODUCT_FAQS: FaqItem[] = [
       'Yes. Photrez runs async local autosave (configurable in Settings -> Performance: Off, 1, 3, or 5 minutes; default 1 minute) and offers recovery on next launch.',
   },
   {
-    question: 'Will v0.1.0 .ptz projects still open in v0.2.0?',
+    question: 'Are .ptz project files compatible across versions?',
     answer:
-      'Yes. The .ptz format is backward-compatible from v0.1.0 onward, and v0.2.0 reads v1 through v3 headers cleanly.',
+      'Yes. The .ptz format is backward-compatible from v0.1.0 onward, and Photrez reads v1 through v3 headers cleanly.',
   },
 ];

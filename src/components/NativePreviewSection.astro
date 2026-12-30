@@ -1,24 +1,24 @@
 ---
-import { SITE_META, UPCOMING_RELEASE } from '../data/release';
+import { PERFORMANCE_OVERVIEW, SITE_META } from '../data/release';
 ---
 
-{UPCOMING_RELEASE.visible && (
-  <section id="v02-native" class="py-16 sm:py-24 bg-surface border-t border-line-hairline scroll-mt-16">
+{PERFORMANCE_OVERVIEW.visible && (
+  <section id="performance" class="py-16 sm:py-24 bg-surface border-t border-line-hairline scroll-mt-16">
     <div class="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div class="lg:col-span-6" data-reveal>
           <p class="font-mono text-xs font-medium text-accent-ink">
-            Now Available · v{UPCOMING_RELEASE.version}
+            {PERFORMANCE_OVERVIEW.eyebrow}
           </p>
           <h2 class="mt-2 font-bold tracking-[-0.03em] text-ink-primary text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.12]">
-            {UPCOMING_RELEASE.codename}
+            {PERFORMANCE_OVERVIEW.heading}
           </h2>
           <p class="mt-3 text-base text-ink-secondary leading-relaxed">
-            {UPCOMING_RELEASE.summary}
+            {PERFORMANCE_OVERVIEW.summary}
           </p>
 
           <dl class="mt-8 divide-y divide-line-hairline border-t border-line-hairline">
-            {UPCOMING_RELEASE.highlights.map((item) => (
+            {PERFORMANCE_OVERVIEW.highlights.map((item) => (
               <div class="py-4">
                 <dt class="font-semibold text-[15px] text-ink-primary">{item.title}</dt>
                 <dd class="mt-1 text-sm text-ink-secondary leading-relaxed">{item.detail}</dd>
@@ -50,7 +50,7 @@ import { SITE_META, UPCOMING_RELEASE } from '../data/release';
           <figure class="rounded-panel overflow-hidden border border-black/15 dark:border-white/15 bg-[#151516] shadow-[0_16px_44px_-20px_rgba(0,0,0,0.28)]">
             <img
               src="/screenshots/workspace-newdoc.png"
-              alt="Photrez v0.2.0 native GPUI New Document dialog with Paper, Social Media, Web and Video, and Photography presets."
+              alt="Photrez New Document dialog with Paper, Social Media, Web and Video, and Photography canvas presets."
               width="1584"
               height="932"
               loading="lazy"
@@ -59,13 +59,13 @@ import { SITE_META, UPCOMING_RELEASE } from '../data/release';
             />
           </figure>
           <p class="text-xs text-ink-muted leading-relaxed">
-            New Document preset dialog in the native Rust + GPUI build. Existing v0.1.0 .ptz projects remain compatible.
+            New Document presets for paper, social media, web, and print sizes.
           </p>
 
           <!-- Clean collapsible MCP config so developers have exact setup without cluttering visual flow -->
           <details class="border border-line-hairline rounded-panel bg-canvas">
             <summary class="flex items-center justify-between gap-3 px-4 py-3.5 min-h-[48px] cursor-pointer list-none text-sm font-semibold text-ink-primary hover:text-accent-ink transition-colors duration-150">
-              <span>photrez-agent MCP config (v0.2.0)</span>
+              <span>photrez-agent MCP config</span>
               <span class="font-mono text-xs text-ink-muted shrink-0">Show JSON</span>
             </summary>
             <div class="border-t border-line-hairline p-4 bg-recessed rounded-b-panel">
@@ -79,7 +79,7 @@ import { SITE_META, UPCOMING_RELEASE } from '../data/release';
                   Copy JSON
                 </button>
               </div>
-              <pre class="p-3.5 rounded-control bg-canvas border border-line-hairline text-xs font-mono text-ink-primary overflow-x-auto leading-relaxed"><code id="mcp-snippet-code">{UPCOMING_RELEASE.mcpSnippet}</code></pre>
+              <pre class="p-3.5 rounded-control bg-canvas border border-line-hairline text-xs font-mono text-ink-primary overflow-x-auto leading-relaxed"><code id="mcp-snippet-code">{PERFORMANCE_OVERVIEW.mcpSnippet}</code></pre>
             </div>
           </details>
         </div>
